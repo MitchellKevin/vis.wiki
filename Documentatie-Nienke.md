@@ -10,4 +10,4 @@ Daarnaast heb ik in Blender een 3D-model gemaakt van een vishaak, omdat we geen 
 <img width="250" alt="schetsen-2" src="https://github.com/user-attachments/assets/47e847cb-c71d-468b-89a9-ba66f67b20d1" />
 <img width="250" alt="schetsen-1" src="https://github.com/user-attachments/assets/ada464d3-1325-44af-9bb2-72dc1bf61780" />
 
-Ook ben ik begonnen met het digitaliseren van één van mijn ideeën. Dit is een soort staafdiagram waarbij vissen per uur langs zwemmen om de data weer te geven. Ik ben nu aan het kijken hoe ik dit idee het beste kan uitwerken en hoe het er visueel duidelijk en aantrekkelijk uit kan zien. En hoe ik mijn idee goed digitaal kan maken.
+Ook ben ik begonnen met het digitaliseren van één van de ideeën. Dit is een soort staafdiagram waarbij vissen per uur langs zwemmen om de data weer te geven. Ik ben nu aan het kijken hoe ik dit idee het beste kan uitwerken en hoe het er visueel duidelijk en aantrekkelijk uit kan zien. En hoe ik mijn idee goed digitaal kan maken.
