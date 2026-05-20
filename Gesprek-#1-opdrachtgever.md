@@ -1,55 +1,128 @@
-De foto’s moeten niet in een keer laten zien worden, zijn heel veel foto’s
+# Projectsamenvatting
 
+## Gesprekken & Planning
 
-Gesprekken met coah normaal op maandag, volgende week op dinsdag en 2 juni.
+- Normale gesprekken met de coach zijn op maandag.
+- Afwijkende data:
+  - **26 mei om 11:00** — meeting met de coach
+  - **2 juni om 11:00** — meeting met de coach
+  - **8 juni om 11:00** — meeting met de coach
+- Tussen **maart en juni** is hij actief.
+- Nog bespreken:
+  - Welk framework gebruikt gaat worden
+  - CYD-gesprek
 
-26 mei gesprek om 11:00 meeting met de coach
+---
 
-2 juni gesprek om 11:00 meeting met de coach
+# Projectdoel
 
-8 juni gesprek 11:00 meeting met de coach
+Het doel van het project is een interactieve ervaring rondom vissen en een sluisinstallatie.
 
-Welke framework gaan we doen?
+Wanneer er een vis “voor de deur staat”, moet er op een bel gedrukt kunnen worden zodat de machinist de sluis kan openen.
 
+Daarnaast moet data verzameld en gevisualiseerd worden rondom bezoekers en vissen.
 
+---
 
+# Data & Analyse
 
-CYD gesprek
+## Verzamelde data
 
-tussen maart en juni is hij actief
+De data wordt anoniem verzameld via **Umami**.
 
-Doel: Als er een vis voor de deur staat er op de bel gedrukt kan worden en de machinest de sluis kan openen. 
+### Voorbeelden van opgeslagen informatie
+- Locatiegegevens
+- Browser
+- Operating system
+- Laatst gezien
 
-Anonieme data verzamelt, 
+De data kan snel omgezet worden naar JSON.
 
-Cap zit op 3000, daarna worden ze verstuurd naar YT
+---
 
-Locatie informatie en browser, os, voor het laatst gezien
+## Belangrijke bestanden
 
+### `event_data.csv`
+- Bevat veel uitgebreide informatie
+- Minder overzichtelijk
 
-Data komt uit umami en maakt een cv en kan snel omgezet worden naar json met (iets van 3d)
+### `website_event.csv`
+- Beknoptere dataset
+- `language` geeft aan in welke taal de website staat
 
-Unix Timestamp is wat er uit de data komt. 
+---
 
-event_data.csv = niet chill alle informatie
+## Overige technische punten
 
-website_event.csv = beknoptere informatie, language is welke taal de website zit
+- Data gebruikt Unix Timestamps
+- Er zit een limiet (“cap”) op van 3000 records
+- Daarna worden gegevens doorgestuurd naar YT
 
-Moeten in de style blijven. 
+---
 
-Hoe vaak zijn bepaalde vissen
+# Mogelijke Functionaliteiten
 
-Welke tijdstippen zijn het populairst
+## Data-inzichten
+- Hoe vaak bepaalde vissen voorkomen
+- Welke tijdstippen het populairst zijn
+- Drukte per dag analyseren
 
-Iets met een map, een tank met drukte aantal vissen gebaseerd op drukte van de dag, blubbeltjes van de vis misschien iets van doen
+---
 
-Doelgroep: Alle leeftijden
+## Visualisaties
 
-Tech Stack: Wordpress/php maakt niet uit wat we gebruiken, haal de huisstijl aan. Font: Bricolage is een google font, is een variable font
-\
-user test en toegankelijkheid test(wcag) doen.
+Ideeën:
+- Interactieve map
+- Een tank/aquarium met drukte-indicatie
+- Aantal vissen gebaseerd op drukte van de dag
+- Bewegende bubbels of visuele effecten
 
-[Contributions.md](http://contributions.md/), met een github link en een goede readme. live link
+---
 
+# Doelgroep
 
-Peter, Paul
+- Gericht op **alle leeftijden**
+
+---
+
+# Design & Styling
+
+- In de bestaande huisstijl blijven
+- Gebruik van het Google Font:
+  - **Bricolage** (variable font)
+
+Belangrijk:
+- Foto’s niet allemaal tegelijk tonen, omdat het er veel zijn
+
+---
+
+# Techniek
+
+- Huidige omgeving:
+  - WordPress / PHP
+- Verdere tech stack maakt niet veel uit
+
+---
+
+# Testen
+
+Nog uitvoeren:
+- User tests
+- Toegankelijkheidstest (WCAG)
+
+---
+
+# Oplevering
+
+Benodigd:
+- Goede README
+- `CONTRIBUTIONS.md`
+- GitHub-link
+- Live link naar het project
+
+---
+
+# Betrokkenen
+
+- Peter
+- Paul
