@@ -18,4 +18,8 @@ Cursus 40 verschillende schetsen in 1 min. jezelf dwingen om verschillende varia
 Design principles: Waar moet ons werk aan voldoen? toegankelijkheid, huisstijl, kenmerk opdrachtgever. Helpt voor houvast om te kijken of je nog wel op de goede weg bent (principle.adactio.com).
 Watervalmethode: een doet het wireframe, dan het design, dan het developen en je kan niet meer terug naar boven.
 Scrum: Je werkt in sprints, het gaat altijd door. je hebt geen eindoel, maar een doel voor over twee weken. 
-Agile: je kan veranderen tijdens het proces. Een uiteindelijk doel, maar daar kan je vanaf wijken. Inzichten van jezelf en opdrachtgevers geven je een aanpassing voor het eindoel. Bij twijfel, maak verschillende prototypes zodat de opdrachtgever kan meedenken. Mensen zijn geneigd om hun onzekerheden voor zich te houden, maar zie twijfel als iets positiefs. Laat het zien. Stel vragen.
+Agile: je kan veranderen tijdens het proces. Een uiteindelijk doel, maar daar kan je vanaf wijken. Inzichten van jezelf en opdrachtgevers geven je een aanpassing voor het eindoel. Bij twijfel, maak verschillende prototypes zodat de opdrachtgever kan meedenken. Mensen zijn geneigd om hun onzekerheden voor zich te houden, maar zie twijfel als iets positiefs. Laat het zien. Stel vra
+<img width="400" alt="tijdlijn-start" src="https://github.com/user-attachments/assets/2827244d-acf8-4493-a6d1-94a0a8b04775" />
+
+
+
