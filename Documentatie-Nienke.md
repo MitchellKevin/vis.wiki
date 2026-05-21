@@ -5,6 +5,7 @@ Vandaag hoorden we onze opdracht en groepen. En hebben een aantal vragen opgezet
 Vandaag heb ik gewerkt aan verschillende conceptschetsen. Hiermee heb ik ook meteen aan mijn leerdoel gewerkt: meer variëren in mijn ontwerpfase. Normaal heb ik snel één idee in mijn hoofd dat ik meteen wil uitwerken. Ik merk alleen dat dit me soms beperkt, omdat ik dan minder andere opties bekijk die misschien beter zijn. Door nu meerdere schetsen te maken, dwing ik mezelf om breder te denken en verschillende richtingen te onderzoeken voordat ik een keuze maak.
 
 Daarnaast heb ik in Blender een 3D-model gemaakt van een vishaak, omdat we geen goede online konden vinden. Dit kostte wat tijd, maar daardoor hebben we wel iets dat precies past bij wat we nodig hebben.
+
 <img width="250" alt="schetsen-3" src="https://github.com/user-attachments/assets/01087f40-62a2-4eec-9f94-8d8a6e45296c" />
 <img width="250" alt="schetsen-2" src="https://github.com/user-attachments/assets/47e847cb-c71d-468b-89a9-ba66f67b20d1" />
 <img width="250" alt="schetsen-1" src="https://github.com/user-attachments/assets/ada464d3-1325-44af-9bb2-72dc1bf61780" />
@@ -21,7 +22,8 @@ Watervalmethode: een doet het wireframe, dan het design, dan het developen en je
 Scrum: Je werkt in sprints, het gaat altijd door. je hebt geen eindoel, maar een doel voor over twee weken. 
 Agile: je kan veranderen tijdens het proces. Een uiteindelijk doel, maar daar kan je vanaf wijken. Inzichten van jezelf en opdrachtgevers geven je een aanpassing voor het eindoel. Bij twijfel, maak verschillende prototypes zodat de opdrachtgever kan meedenken. Mensen zijn geneigd om hun onzekerheden voor zich te houden, maar zie twijfel als iets positiefs. Laat het zien. Stel vragen.
 
-Vandaag heb ik aan de tijdlijn css toegevoegd. Dit is nog een beetje experimenteren. Ik wil graag dat er geen afgesneden vissen zijn, maar daar kom ik nog niet helemaal uit. Verder moet ik ook nog een x-as toevoegen, zodat je duidelijk kan zien op welk uur van de dag, hoeveel vissen te zien zijn, zonder te hoeven hoveren. Mitchell dacht ook dat we de grafiek in twee rijen konden splitsen, AM en PM bijvoorbeeld. 
+Vandaag heb ik aan de tijdlijn css toegevoegd. Dit is nog een beetje experimenteren. Ik wil graag dat er geen afgesneden vissen zijn, maar daar kom ik nog niet helemaal uit. Verder moet ik ook nog een x-as toevoegen, zodat je duidelijk kan zien op welk uur van de dag, hoeveel vissen te zien zijn, zonder te hoeven hoveren. Mitchell dacht ook dat we de grafiek in twee rijen konden splitsen, AM en PM bijvoorbeeld.
+ 
 <img width="400" alt="tijdlijn-start" src="https://github.com/user-attachments/assets/2827244d-acf8-4493-a6d1-94a0a8b04775" />
 
 
