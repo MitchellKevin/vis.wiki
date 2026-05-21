@@ -11,3 +11,11 @@ Daarnaast heb ik in Blender een 3D-model gemaakt van een vishaak, omdat we geen 
 <img width="250" alt="vishaak" src="https://github.com/user-attachments/assets/74abae10-ad6b-4692-bc48-daa8863c3662" />
 
 Ook ben ik begonnen met het digitaliseren van één van de ideeën. Dit is een soort staafdiagram waarbij vissen per uur langs zwemmen om de data weer te geven. Ik ben nu aan het kijken hoe ik dit idee het beste kan uitwerken en hoe het er visueel duidelijk en aantrekkelijk uit kan zien. En hoe ik mijn idee goed digitaal kan maken.
+
+
+# 21-05-26
+Cursus 40 verschillende schetsen in 1 min. jezelf dwingen om verschillende varianten te maken van hetzelfde idee kan ook. want soms is een idee al gewoon heel goed. Bewuster keuzes maken, en dit ook documenteren! Het zit niet alleen in het begin, maar in elke ontwerpkeuze kan je werken aan dat leerdoel. Alleen in je hoofd iets bedenken, of fysiek. met fysiek iets uitwerken krijg je vaak ook weer onverwachtte inzichten. Maken is ook onderzoek doen. screenshots of forks maken om te vergelijken met elkaar. Laat mensen meekijken. Als je alleen werkt, dan ben je gelimiteerd aan je eigen brein en conventies. In ons team is het sowieso een goed idee om met elkaar mee te kijken.
+Design principles: Waar moet ons werk aan voldoen? toegankelijkheid, huisstijl, kenmerk opdrachtgever. Helpt voor houvast om te kijken of je nog wel op de goede weg bent (principle.adactio.com).
+Watervalmethode: een doet het wireframe, dan het design, dan het developen en je kan niet meer terug naar boven.
+Scrum: Je werkt in sprints, het gaat altijd door. je hebt geen eindoel, maar een doel voor over twee weken. 
+Agile: je kan veranderen tijdens het proces. Een uiteindelijk doel, maar daar kan je vanaf wijken. Inzichten van jezelf en opdrachtgevers geven je een aanpassing voor het eindoel. Bij twijfel, maak verschillende prototypes zodat de opdrachtgever kan meedenken. Mensen zijn geneigd om hun onzekerheden voor zich te houden, maar zie twijfel als iets positiefs. Laat het zien. Stel vragen.
