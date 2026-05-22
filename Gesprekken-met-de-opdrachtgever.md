@@ -138,6 +138,6 @@ Benodigd:
 ## Testplan
 ### Tijdlijn
 <img width="500" alt="tijdlijn-start" src="https://github.com/user-attachments/assets/0aa7463a-4e81-4d87-899b-9362ac2527a9" />
-* Welke data zou je liever willen voor deze visualisatie? - gemiddeld per dag/week/maand?
-* Is de kleur van de achtergrond oke? is er een extra kleur die we zouden kunnen gebruiken? naast paars/groen/lichtgoud.
-* Responsiveness: AM en PM? of zo houden?
+- Welke data zou je liever willen voor deze visualisatie? - gemiddeld per dag/week/maand?
+- Is de kleur van de achtergrond oke? is er een extra kleur die we zouden kunnen gebruiken? naast paars/groen/lichtgoud.
+- Responsiveness: AM en PM? of zo houden?
