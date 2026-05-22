@@ -137,7 +137,8 @@ Benodigd:
 
 ## Testplan
 ### Tijdlijn
-<img width="500" alt="tijdlijn-start" src="https://github.com/user-attachments/assets/0aa7463a-4e81-4d87-899b-9362ac2527a9" />
+<img width="500" alt="testplan-gesprek1" src="https://github.com/user-attachments/assets/2e4b9a00-2942-4deb-894d-024109f40907" />
+
 
 - Welke data zou je liever willen voor deze visualisatie? - gemiddeld per dag/week/maand?
 - Is de kleur van de achtergrond oke? is er een extra kleur die we zouden kunnen gebruiken? naast paars/groen/lichtgoud.
