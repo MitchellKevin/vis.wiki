@@ -1,7 +1,7 @@
 # Visdeurbel — Vangstdata 2026: Projectdocumentatie
 
 > Datavisualisatie van de vangstdata van de Visdeurbel in Utrecht.  
-> Twaalf interactieve hoofdstukken die de vistrek door de Weerdsluis in beeld brengen.
+> Twaalf interactieve hoofdstukken die de vistrek door AI samengevat door de Weerdsluis in beeld brengen.
 
 ---
 
