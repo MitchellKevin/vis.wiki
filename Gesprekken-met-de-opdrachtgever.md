@@ -1,6 +1,9 @@
-# Projectsamenvatting
+# Gesprek 1
+18-05-26
+---
+## Projectsamenvatting
 
-## Gesprekken & Planning
+### Gesprekken & Planning
 
 - Normale gesprekken met de coach zijn op maandag.
 - Afwijkende data:
@@ -14,7 +17,7 @@
 
 ---
 
-# Projectdoel
+## Projectdoel
 
 Het doel van het project is een interactieve ervaring rondom vissen en een sluisinstallatie.
 
@@ -24,9 +27,9 @@ Daarnaast moet data verzameld en gevisualiseerd worden rondom bezoekers en visse
 
 ---
 
-# Data & Analyse
+## Data & Analyse
 
-## Verzamelde data
+### Verzamelde data
 
 De data wordt anoniem verzameld via **Umami**.
 
@@ -60,9 +63,9 @@ De data kan snel omgezet worden naar JSON.
 
 ---
 
-# Mogelijke Functionaliteiten
+## Mogelijke Functionaliteiten
 
-## Data-inzichten
+### Data-inzichten
 - Hoe vaak bepaalde vissen voorkomen
 - Welke tijdstippen het populairst zijn
 - Drukte per dag analyseren
@@ -79,13 +82,13 @@ Ideeën:
 
 ---
 
-# Doelgroep
+## Doelgroep
 
 - Gericht op **alle leeftijden**
 
 ---
 
-# Design & Styling
+## Design & Styling
 
 - In de bestaande huisstijl blijven
 - Gebruik van het Google Font:
@@ -96,7 +99,7 @@ Belangrijk:
 
 ---
 
-# Techniek
+## Techniek
 
 - Huidige omgeving:
   - WordPress / PHP
@@ -104,7 +107,7 @@ Belangrijk:
 
 ---
 
-# Testen
+## Testen
 
 Nog uitvoeren:
 - User tests
@@ -112,7 +115,7 @@ Nog uitvoeren:
 
 ---
 
-# Oplevering
+## Oplevering
 
 Benodigd:
 - Goede README
@@ -122,7 +125,19 @@ Benodigd:
 
 ---
 
-# Betrokkenen
+## Betrokkenen
 
 - Peter
 - Paul
+
+
+# Gesprek 2
+22-05-26
+---
+
+## Testplan
+### Tijdlijn
+<img width="500" alt="tijdlijn-start" src="https://github.com/user-attachments/assets/0aa7463a-4e81-4d87-899b-9362ac2527a9" />
+* * Welke data zou je liever willen voor deze visualisatie? - gemiddeld per dag/week/maand?
+* * Is de kleur van de achtergrond oke? is er een extra kleur die we zouden kunnen gebruiken? naast paars/groen/lichtgoud.
+* * Responsiveness: AM en PM? of zo houden?
