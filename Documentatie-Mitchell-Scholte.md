@@ -60,59 +60,6 @@ vis/
 
 ---
 
-## 3. Datapipeline
-
-### Bronbestand: `json/event-maand.json`
-
-- **Formaat:** JSONL (één JSON-object per regel)
-- **Periode:** 18 april 2026 – 18 mei 2026 (31 dagen)
-- **Omvang:** ~267.259 regels, ~275 MB
-- **Relevante events:** `uploadedFish` — gebruiker heeft een foto geüpload met `fish=<soort>` in de `referrer_query`
-
-### Verwerkingsscript: `json/csv_to_json.py`
-
-Het Python-script leest `event-maand.json` en genereert `vis-data.json` met de volgende structuur:
-
-```json
-{
-  "period": {
-    "start": "2026-04-18",
-    "end": "2026-05-18",
-    "label": "18 apr – 18 mei 2026"
-  },
-  "totalUploads": 49739,
-  "species": {
-    "Alver": 3508,
-    "Paling": 3265,
-    "Baars": 2759,
-    ...
-  },
-  "daily": {
-    "107": 45,
-    "108": 20,
-    ...
-  },
-  "weekDays": ["2026-04-18", ..., "2026-05-18"],
-  "weekDayLabels": ["18 apr", ..., "18 mei"],
-  "weekHours": [0, 0, 3, 12, ..., 446, ...]
-}
-```
-
-| Veld | Beschrijving |
-|---|---|
-| `species` | Aantal uploads per vissoort |
-| `daily` | Dagelijks totaal, geïndexeerd op dag-van-het-jaar (bijv. 107 = 17 april) |
-| `weekDayLabels` | Array van 31 leesbare daginscripties voor de ringkalender |
-| `weekHours` | Array van 744 waarden (31 × 24 uur), het aantal beldrukken per uur |
-
-**Piekdag:** 17 mei 2026 met 7.878 uploads.
-
-### Uitvoerbestand: `json/vis-data.json`
-
-Dit compacte bestand (~4,5 KB) is wat de website via `fetch` inlaadt. Het is bewust klein gehouden zodat laadtijd minimaal is.
-
----
-
 ## 4. HTML — `index copy.html`
 
 `index copy.html` is de actieve versie van de pagina. Het laadt externe CSS en JavaScript als losse bestanden (i.t.t. `index.html` dat alles inline heeft).
