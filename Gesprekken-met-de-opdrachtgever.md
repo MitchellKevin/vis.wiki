@@ -13,7 +13,7 @@
 - Tussen **maart en juni** is hij actief.
 - Nog bespreken:
   - Welk framework gebruikt gaat worden
-  - CYD-gesprek
+  - Cyd-gesprek
 
 ---
 
