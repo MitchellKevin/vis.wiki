@@ -27,4 +27,7 @@ Vandaag heb ik aan de tijdlijn css toegevoegd. Dit is nog een beetje experimente
 <img width="400" alt="tijdlijn-start" src="https://github.com/user-attachments/assets/2827244d-acf8-4493-a6d1-94a0a8b04775" />
 
 
+# 26-05-26
+Gesprek met Jad:
+Meer toegangelijkheid: tooltips als popover. Tabindex zodat je door de verschillende uren heen kan tabben. Misschien voor blinden iets van een percentage, omdat ze het visueel niet zien.
 
