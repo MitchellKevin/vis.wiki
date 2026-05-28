@@ -31,3 +31,6 @@ Vandaag heb ik aan de tijdlijn css toegevoegd. Dit is nog een beetje experimente
 Gesprek met Jad:
 Denk aan de toegangelijkheid: tooltips als popover. Tabindex zodat je door de verschillende uren heen kan tabben. Misschien voor blinden iets van een percentage, omdat ze het visueel niet zien. Ik ben van plan om dit wel te doen, maar aangezien we nu nog in de ontwerpfase zitten, is het voor nu nog niet mijn prioriteit. Ik wil meer varieren, zodat ik verschillende opties aan de opdrachtgever kan laten zien.
 
+
+# Week 2
+Feedback Sanne: klein visje ipv een hele nieuwe die uitsteekt van de tabel. Table gebruiken voor semantiek en toegankelijkheid. Dat helpt waarschijnlijk ook met tabben.
