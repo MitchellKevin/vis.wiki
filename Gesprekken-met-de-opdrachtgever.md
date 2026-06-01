@@ -212,7 +212,7 @@ Tussen de Latijnse naam kan wel iets minder ruimte
 
 ---
 
-## Feedback Joost:
+## Feedback Joost
 Dismissed catch niet laten zien veel mensen snappen dit toch niet
 Ik zou verveel uithalen, bezoeken intressant, Lijnen is heel nice maakt inzichtelijk waar het vandaan komt en zit Utrecht ook een beetje op de kaart en bezoeken vissoort.
 Let wel op de kleuren van de huisstijl
@@ -223,7 +223,7 @@ Lijnen misschien iets minder hoog
 
 ---
 
-## Feedback Nienke:
+## Feedback Nienke
 Beetje onoverzichtelijk nog, kan ik doen met de grote van de vis, bar graph en dan 1 vis eropdoet, en niet verticaal centreren.
 Het leest nog beetje onduidelijk maak het fool-proof en nog steeds zo vrolijk oogt.
 Misschien de andere kant op zwemmen.
@@ -233,7 +233,7 @@ De hover is prima, maar als er over heen hover.
 
 ---
 
-## Feedback Mitchell:
+## Feedback Mitchell
 Data moet meer aantrekken voor de gebruiker om het echt te lezen, het is nu nog redelijk verwarrend. T-mobile vibe. 
 Maak een vertaalslag naar wat de vraag is.
 Lijnen van de klok moeten meer contrast hebben. TV wordt veel gebruikt voor de visdeurbel. Dus let goed op het contrast.
@@ -248,5 +248,5 @@ Alles staat in het midden, kijk ook naar de whitespace eromheen. Geen tekst cent
 
 ---
 
-## Algemene feedback:
+## Algemene feedback
 De opdrachtgever vond dat we al erg ver waren in het proces en was erg enthousiast. Maar vond dat we nog wat meer in de huisstijl van de Visdeurbel konden werken. Dat is met kleuren en fonts, maar ook op het gebied van aandacht vasthouden met animaties en simpele weergaves van de data.
