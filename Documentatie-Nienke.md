@@ -33,4 +33,12 @@ Denk aan de toegangelijkheid: tooltips als popover. Tabindex zodat je door de ve
 
 
 # Week 2
+Gesprek met Jad:
+Denk aan de toegangelijkheid: tooltips als popover. Tabindex zodat je door de verschillende uren heen kan tabben. Misschien voor blinden iets van een percentage, omdat ze het visueel niet zien. Ik ben van plan om dit wel te doen, maar aangezien we nu nog in de ontwerpfase zitten, is het voor nu nog niet mijn prioriteit. Ik wil meer varieren, zodat ik verschillende opties aan de opdrachtgever kan laten zien.
+Verder heeft jad een kleine cursus gegeven over React, dit was erg fijn, want ik heb nog nooit gewerkt met React.
+
+Cursus JavaScript met Jad. Dit hielp met het herinneren van de basis van Javascript. dit valt snel weg dus dit was erg fijn.
+
 Feedback Sanne: klein visje ipv een hele nieuwe die uitsteekt van de tabel. Table gebruiken voor semantiek en toegankelijkheid. Dat helpt waarschijnlijk ook met tabben.
+
+Verder heb ik het design aangepast van waar ik mee bezig was na de feedback van Cyc en Sanne.
