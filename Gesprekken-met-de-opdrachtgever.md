@@ -193,18 +193,21 @@ Het ontwerp behoeft nog een stylesheet — er moet een echte style guide komen, 
 Houd de presentatie kort en strak. Ze zijn kritisch op design, dus maak er een doorlopend, logisch verhaal van in plaats van een opsomming van losse stappen.
 
 
+
+---
+
 # Gesprek 3
 29-05-26
 
 Vandaag zijn we voor het eerst naar Utrecht gegaan om Studio Moan te ontmoeten. Ze hebben ons feedback gegeven over onze individuele data visualisaties:
-
+---
 ## Feedback Julius
 Niet te flauw, het moet wel echt in de stijl. 
 Misschien voor info wat is herkenbaar en daar misschien op gaan.
 Bij de home heb je infographic info beetje zo’n stijl.
 Huisstijl past erg goed bij
 Tussen de Latijnse naam kan wel iets minder ruimte
-
+---
 ## Feedback Joost:
 Dismissed catch niet laten zien veel mensen snappen dit toch niet
 Ik zou verveel uithalen, bezoeken intressant, Lijnen is heel nice maakt inzichtelijk waar het vandaan komt en zit Utrecht ook een beetje op de kaart en bezoeken vissoort.
@@ -213,7 +216,7 @@ Niet in een kader, mss halveren aan een kant en aan de andere kant de data en le
 Belangrijk nu keuzes wat ga je tonen
 Dat je kan klikken per land is heel cool.
 Lijnen misschien iets minder hoog
-
+---
 ## Feedback Nienke:
 Beetje onoverzichtelijk nog, kan ik doen met de grote van de vis, bar graph en dan 1 vis eropdoet, en niet verticaal centreren.
 Het leest nog beetje onduidelijk maak het fool-proof en nog steeds zo vrolijk oogt.
@@ -221,7 +224,7 @@ Misschien de andere kant op zwemmen.
 Tweede versie is wel beter. Iets van bubbeltjes
 We mogen best creatief bedenken voor visuele vormgeving, bijv de 3 tips voor het spotten van de vis, dus bijv de fiets en romeinse helm etc
 De hover is prima, maar als er over heen hover.
-
+---
 ## Feedback Mitchell:
 Data moet meer aantrekken voor de gebruiker om het echt te lezen, het is nu nog redelijk verwarrend. T-mobile vibe. 
 Maak een vertaalslag naar wat de vraag is.
@@ -234,6 +237,6 @@ Hallo in verschillende talen, maak het een ander woord dat meer te maken heeft m
 School van apparaten. Het beweegt/ademt. Dat is helemaal visdeurbel.
 Sonar: midden is een vistoren (staat half onderwater?) en de echte vissen gebruiken ipv die gekleurde silhouetten, kan ook met die roze die in de tweede variatie van de timeline staan.
 Alles staat in het midden, kijk ook naar de whitespace eromheen. Geen tekst centreren!!
-
+---
 ## Algemene feedback:
 De opdrachtgever vond dat we al erg ver waren in het proces en was erg enthousiast. Maar vond dat we nog wat meer in de huisstijl van de Visdeurbel konden werken. Dat is met kleuren en fonts, maar ook op het gebied van aandacht vasthouden met animaties en simpele weergaves van de data.
