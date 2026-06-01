@@ -248,5 +248,5 @@ Alles staat in het midden, kijk ook naar de whitespace eromheen. Geen tekst cent
 
 ---
 
-## Algemene feedback
+## Extra feedback
 De opdrachtgever vond dat we al erg ver waren in het proces en was erg enthousiast. Maar vond dat we nog wat meer in de huisstijl van de Visdeurbel konden werken. Dat is met kleuren en fonts, maar ook op het gebied van aandacht vasthouden met animaties en simpele weergaves van de data.
