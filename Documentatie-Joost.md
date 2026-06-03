@@ -1,249 +1,32 @@
-# Project Documentatie
-**Joost** · Minor Visualisatie · 2026
- 
+Project Documentatie
+**Joost** · Visdeurbel · 2026
+
 ---
- 
-## Inhoudsopgave
- 
-1. [Projectoverzicht](#projectoverzicht)
-2. [Ontwikkelingslog](#ontwikkelingslog)
-   - [Week 1 — Data Pipeline](#week-1--data-pipeline)
-   - [Week 2 — Track Rendering](#week-2--track-rendering)
-   - [Week 3 — Towers & Timing](#week-3--towers--timing)
-   - [Week 4 — Polish & Web APIs](#week-4--polish--web-apis)
-3. [Sprint Journals](#sprint-journals)
-   - [1–2 april 2026](#12-april-2026)
-   - [8–9 april 2026](#89-april-2026)
-   - [22–23 april 2026](#2223-april-2026)
-   - [Mei 2026 — Visdeurbel Wereldkaart](#mei-2026--visdeurbel-wereldkaart)
-4. [Problemen & Oplossingen](#problemen--oplossingen)
-5. [Bronnen & AI-gebruik](#bronnen--ai-gebruik)
----
- 
-## Projectoverzicht
- 
-Dit project bestaat uit twee onderdelen die tijdens de minor zijn gebouwd.
- 
-Het eerste is een live F1 sessie-visualisatie op basis van de OpenF1 API. Het rendert een 3D-circuit met geanimeerde rijderbolletjes, live timing-towers, telemetrie-popups, pitstopdata en een podiumscherm — allemaal aangestuurd door timestamped sessiedata die op instelbare snelheid wordt afgespeeld.
- 
-Het tweede is een interactieve Visdeurbel Wereldkaart: een draaibare SVG-bol die laat zien vanuit welke landen bezoekers van visdeurbel.nl de vis-deurbel in de gaten houden, met tien verschillende visualisatiemodi en een live event-feed.
- 
----
- 
-## Ontwikkelingslog
- 
-### Week 1 — Data Pipeline
- 
-Begonnen met verkennen wat de OpenF1 API teruggeeft voor een enkele sessie. De rate limits zijn streng, dus het eerste echte stuk werk was het bouwen van `apiFetch()` — een wrapper die de request-geschiedenis bijhoudt en automatisch `429`-responses afwacht voordat het opnieuw probeert.
- 
-Daarna zijn de sessie- en rijder-fetchers toegevoegd en geverifieerd door een basislijst van rijders te renderen.
- 
-**Opgeleverd:** Een stabiele, rate-limit-bewuste API-laag waar alle latere modules op steunen.
- 
----
- 
-### Week 2 — Track Rendering
- 
-Het moeilijkste enkelvoudige probleem van het project. Het `/location`-endpoint van OpenF1 geeft per-rijder coördinaten terug in willekeurige eenheden — niet genormaliseerd naar een circuit-vorm.
- 
-De oplossing vereiste meerdere stappen:
- 
-1. Locatiedata voor alle rijders parallel ophalen, opgedeeld in 4-voudige tijdblokken
-2. De rijder met de meeste locatiepunten identificeren (meestal de leider die het langst reed)
-3. De punten van die rijder gebruiken als circuit-geometrie
-4. Alle coördinaten normaliseren naar een gemeenschappelijk middelpunt en schaal
-5. Rijderbolletjes renderen op hun `x, y`-positie via lineaire interpolatie tussen timestamps
-**Opgeleverd:** Een gerenderd circuit met rijderposities die correct het circuitverloop volgen.
- 
----
- 
-### Week 3 — Towers & Timing
- 
-De intervals-tower eerst gebouwd, daarna stapsgewijs toegevoegd:
- 
-- Live rondetijden voor training en kwalificatie
-- Pit stop tower
-- Inhaaltracker
-- Race control berichten
-- Rijder-vergelijkingsmodus
-Elke tower is een eigen module die één `update()`-functie exporteert, aangeroepen door de hoofd-animatielus. Interval-data is vooraf gesorteerd op timestamp; het juiste item voor het huidige simulatietijdstip wordt gevonden via binair zoeken.
- 
-**Opgeleverd:** Een modulair tower-systeem dat synchroon bijwerkt met de afspeeltijdlijn.
- 
----
- 
-### Week 4 — Polish & Web APIs
- 
-Deze week stond in het teken van UX en de meer experimentele features:
- 
-- Focusmodus met camera die op een rijder vergrendeld is
-- Picture-in-Picture (PiP) ondersteuning
-- Intro-video sequentie met skip-knop
-- Podiumscherm voor race-finishes
-- Easter egg
-- Responsive layout voor kleinere schermen
-- Aanpasbare towers
-- HTML/CSS rondevergelijkingsgrafiek
-- Nep `0 → 92%` telemetrie-laadbar (toegevoegd omdat het echte laden een paar seconden duurt en een leeg scherm gebroken voelde)
-**Opgeleverd:** Een gepolijste, productie-klare visualisatie klaar voor presentatie.
- 
----
- 
-## Sprint Journals
- 
-### 1–2 april 2026
- 
+
+### week 1/2 — Visdeurbel Wereldkaart
+
 #### Wat heb ik gedaan
-- Basis Astro-project opgezet
-- Eerste API-fetchlaag gebouwd
-- Rijderselectie toegevoegd
-- Three.js geïntegreerd
-- Pan- en zoombesturing toegevoegd
-- Initiële rijderposities geplaatst
-- Eerste rijderbolletje geanimeerd
-- Bolletjes op correcte snelheid ten opzichte van timestamps laten bewegen
-- Snelheidswijzigingsknop toegevoegd
-#### Tijdsindeling
- 
-| Onderdeel | Tijd |
-|---|---|
-| Basis Astro + API fetching | 2 uur |
-| Rijderselectie | 1 uur |
-| Three.js + pan & zoom | 2 uur |
-| Initiële rijderposities | 1 uur |
-| Animatie eerste rijder | 2 uur |
-| Correcte bolletjessnelheid | 1 uur |
-| Snelheidswijzigingsknop | 1 uur |
-| **Totaal** | **10 uur** |
- 
-#### Wat heb ik geleerd
-- Hoe je een Astro-project opzet en data ophaalt van een externe API
-- Hoe je een basis Three.js-scène maakt en objecten daarin rendert
-- Hoe je objecten in Three.js animeert via timestamp-gestuurde interpolatie
-- Hoe je `setTimeout` en state gebruikt om afspeelsnelheid te regelen
-- Basisprincipes van `useState` en `useEffect` in een Astro-context
----
- 
-### 8–9 april 2026
- 
-#### Wat heb ik gedaan
-- Circuitselectie toegevoegd
-- Stilstaande auto's uit de scène verwijderd
-- Intervals-tower toegevoegd
-- Kwalificatiemodus toegevoegd
-- Racemodus toegevoegd
-- Codebase opgesplitst in aparte bestanden
-- Racekalender gebouwd
-- Racekalender bijgewerkt en verfijnd
-- Sectortijden toegevoegd
-- Weerdata toegevoegd
-- Teamradio toegevoegd
-#### Tijdsindeling
- 
-| Onderdeel | Tijd |
-|---|---|
-| Circuitselectie | 2 uur |
-| Stilstaande auto's verwijderen | 1 uur |
-| Intervals-tower | 2 uur |
-| Kwalificatiemodus | 1 uur |
-| Racemodus | 1 uur |
-| Bestanden splitsen | 1 uur |
-| Racekalender | 2 uur |
-| Sectortijden | 1 uur |
-| Weerdata | 1 uur |
-| Teamradio | 1 uur |
-| **Totaal** | **13 uur** |
- 
-#### Wat heb ik geleerd
-- Hoe je een groeiend project opsplitst in kleinere, onderhoudbare modules
-- Hoe je circuitselectie bouwt zodat gebruikers van context kunnen wisselen zonder de app te herladen
-- Hoe je sessie-specifieke states afhandelt zoals kwalificatie, racemodus en stilstaande auto's
-- Hoe je intervals en sectortijden berekent en weergeeft vanuit live timing-data
-- Hoe je externe databronnen (weer, racekalender) koppelt om de visualisatie rijker te maken
-- Dat iteratieve verfijning van features de bruikbaarheid stapsgewijs verbetert
----
- 
-### 22–23 april 2026
- 
-#### Wat heb ik gedaan
-- Laadtijd sneller gemaakt
-- Audio gerepareerd
-- Laadscherm gerepareerd
-- Pit-tower toegevoegd
-- Teamauto naast interval toegevoegd
-- Rijder-headshots op de autobolletjes toegevoegd
-- Inhaal-tower toegevoegd
-- Auto-telemetrie popup toegevoegd
-- Bestanden opgesplitst
-- Race control tower toegevoegd
-- Lijnen achter auto's toegevoegd om gereden pad te tonen
-- Camera vergrendelen op een rijder toegevoegd
-- Vorige sessie laten verwijderen bij laden nieuwe sessie
-- Rijder-vergelijkingsmodus toegevoegd
-- Intro toegevoegd in plaats van laadscherm
-- Skip-knop voor intro toegevoegd
-- Podium toegevoegd
-- Picture-in-Picture (PiP) toegevoegd
-#### Tijdsindeling
- 
-| Onderdeel | Tijd |
-|---|---|
-| Laadtijd optimaliseren | 2 uur |
-| Audio repareren | 1 uur |
-| Laadscherm repareren | 1 uur |
-| Pit-tower | 2 uur |
-| Teamauto bij interval | 1 uur |
-| Rijder-headshots | 1 uur |
-| Inhaal-tower | 2 uur |
-| Telemetrie popup | 1 uur |
-| Bestanden splitsen | 1 uur |
-| Race control tower | 1 uur |
-| Rijderspaden | 1 uur |
-| Camera vergrendelen | 1 uur |
-| Sessieopruiming | 1 uur |
-| Rijdervergelijking | 1 uur |
-| Intro-sequentie | 1 uur |
-| Skip-knop | 30 min |
-| Podium | 2 uur |
-| PiP | 1 uur |
-| **Totaal** | **±22 uur** |
- 
-#### Wat heb ik geleerd
-- Hoe je laadtijden optimaliseert door alleen noodzakelijke data op te halen en caching toe te passen
-- Hoe je audio-afspelen en -besturing implementeert voor teamradio
-- Hoe je een dynamisch laadscherm bouwt dat de voortgang bijhoudt
-- Hoe je een pit-tower bouwt met pitstopdetails en timings
-- Hoe je de interval-tower verbetert met teamauto's en rijder-headshots voor betere visuele herkenning
-- Hoe je een inhaal-tower maakt die positiewisselingen bijhoudt gedurende de sessie
-- Hoe je een auto-telemetrie popup bouwt met live data zoals snelheid, gas en remstatus
-- Hoe je een race control tower implementeert met vlaggen en berichten
-- Hoe je bewegingssporen achter auto's toevoegt om hun recente pad te visualiseren
-- Hoe je een camerasysteem implementeert dat op een rijder vergrendeld kan worden
-- Hoe je state en geheugen beheert bij het wisselen van sessies
-- Hoe je een rijdervergelijkingsmodus bouwt voor rondetijden, sectortijden en telemetrie
-- Hoe je een intro-sequentie en podiumscherm ontwerpt
-- Hoe je Picture-in-Picture (PiP) implementeert via de Web API
----
- 
-### Mei 2026 — Visdeurbel Wereldkaart
- 
-#### Wat heb ik gedaan
- 
+
 ##### HTML-structuur & layout
+
 - Navbar gebouwd met branding en navigatielinks
 - Pagina-header met eyebrow-tekst, grote titel en decoratieve emoji's
 - Periodeknoppenbalk (week / maand) met laad-indicator
 - Stats-balk met vier kaartjes: totaal events, landen, vis gespot, gesloten
 - Verticale paginalayout met secties onder elkaar
-- Per-land lijst, legenda en live event-feed als losse secties
+- Per-land lijst als losse sectie naast de kaart
+
 ##### SVG-wereldbol (D3 + TopoJSON)
+
 - Orthografische projectie via `d3.geoOrthographic()` voor het echte boleffect
 - Radiale gradiënten voor oceaan (lichtblauw glanseffect) en een shine-overlay bovenop de bol
 - Dropshadow-filter op de oceaanbol voor dieptegevoel
 - Graticule (breedte- en lengtegraadlijnen) als dunne achtergrondlijnen
 - TopoJSON-landkaart geladen van CDN en omgezet naar GeoJSON-features
 - Landvulling, hover-darkening en outline-stroke geïmplementeerd
+
 ##### Interactie
+
 - Muisdrag-rotatie: `mousedown` slaat beginhoek op, `mousemove` berekent delta × 0.3 gevoeligheid
 - Touchscreen-ondersteuning via `touchstart` en `touchmove`
 - Scroll-to-zoom via `wheel`-event, schaal begrensd tussen 150 en 800
@@ -251,123 +34,299 @@ Deze week stond in het teken van UX en de meer experimentele features:
 - Auto-rotatie pauzeert bij interactie, hervat na 4 seconden inactiviteit
 - Reset-knop herstelt schaal en rotatie naar beginpositie
 - Klikken op een land in de lijst laat de bol animeren naar dat land
+
 ##### Data laden & verwerken
+
 - `loadData()` haalt NDJSON op en parseert elke regel afzonderlijk
 - `aggregate()` groepeert events per land via ISO alpha-2 → numerieke TopoJSON-ID mapping
 - Per land bijgehouden: events, uploads, dismissals, steden, vissoorten, uren, apparaattype, OS, browser
 - `normalizeOS()` en `normalizeBrowser()` mappen ruwe user-agent strings naar schone categorieën
 - `firstKnown()` helper slaat "unknown"/"Overig"/"onbekend" over bij topFish, topOS, topBrowser
 - Periodewissel laadt nieuwe data, dimpt de bol tijdens laden, en werkt alle views atomisch bij
-##### Tien kaartmodi
- 
-| Modus | Wat het toont |
-|---|---|
-| **Choropleth** | Logaritmische kleurschaal op event-aantallen per land |
-| **Bubble** | Proportionele cirkels (sqrt-schaal) op landcentroïden |
-| **Upload %** | RdYlGn-gradiënt voor verhouding uploadedFish / totaal |
-| **Taarten** | Mini-taartdiagrammen upload vs. dismiss per land |
-| **Lijnen** | Great-circle lijnen van elk land naar Utrecht, dikte proportioneel aan bezoeken |
-| **Apparaat** | Taartjes desktop (amber) vs. mobiel (paars) vs. overig |
-| **Vis soort** | Landkleur op meest geziene vissoort |
-| **Tijdstip** | Gemiddeld actief uur: nacht / ochtend / middag / avond |
-| **OS** | Landkleur op meest gebruikte besturingssysteem |
-| **Browser** | Landkleur op meest gebruikte browser |
- 
+
+##### Kaartmodi in de eerste versie
+
+| Modus         | Wat het toont                                                                   |
+| ------------- | ------------------------------------------------------------------------------- |
+| **Bellen**    | Proportionele cirkels (sqrt-schaal) op landcentroïden                           |
+| **Upload %**  | Gradiënt voor verhouding uploadedFish / totaal                                  |
+| **Taarten**   | Mini-taartdiagrammen upload vs. dismiss per land                                |
+| **Lijnen**    | Great-circle lijnen van elk land naar Utrecht, dikte proportioneel aan bezoeken |
+| **Apparaat**  | Taartjes desktop vs. mobiel vs. overig                                          |
+| **Vis soort** | Landkleur op meest geziene vissoort                                             |
+| **Tijdstip**  | Gemiddeld actief uur: nacht / ochtend / middag / avond                          |
+| **OS**        | Landkleur op meest gebruikte besturingssysteem                                  |
+| **Browser**   | Landkleur op meest gebruikte browser                                            |
+
 ##### Tooltip & visueel ontwerp
+
 - Tooltip toont contextgevoelige rijen afhankelijk van de actieve modus
 - `isVisible()` via dot-product om overlays aan de achterkant te verbergen
 - Volledig CSS custom-properties systeem gebaseerd op het officiële Visdeurbel stijlgids
 - Typografie: Bricolage Grotesque (800, koppen/knoppen) + PT Sans (body)
 - Alle kleuren, spaties en radii via design tokens — geen hardgecodeerde waarden
+- De losse legenda onder de kaart en de recente-events feed zijn later verwijderd om de pagina rustiger te maken
+
 #### Tijdsindeling
- 
-| Onderdeel | Geschatte tijd |
-|---|---|
-| SVG-bol & D3 setup | ±2–3 uur |
-| Drag / zoom / touch interactie | ±1–2 uur |
-| Data pipeline & aggregatie | ±2–3 uur |
-| Tien kaartmodi | ±3–4 uur |
-| Tooltip & per-land lijst | ±1–2 uur |
-| CSS & visuele afwerking (stijlgids) | ±2–3 uur |
-| Periodewissel & bugfixes | ±1 uur |
-| **Totaal geschat** | **±12–18 uur** |
- 
+
+| Onderdeel                           | Geschatte tijd |
+| ----------------------------------- | -------------- |
+| SVG-bol & D3 setup                  | ±2–3 uur       |
+| Drag / zoom / touch interactie      | ±1–2 uur       |
+| Data pipeline & aggregatie          | ±2–3 uur       |
+| Tien kaartmodi                      | ±3–4 uur       |
+| Tooltip & per-land lijst            | ±1–2 uur       |
+| CSS & visuele afwerking (stijlgids) | ±2–3 uur       |
+| Periodewissel & bugfixes            | ±1 uur         |
+| **Totaal geschat**                  | **±12–18 uur** |
+
 #### Wat heb ik geleerd
- 
+
 ##### D3.js & geografische visualisatie
+
 - `d3.geoOrthographic()` vs. andere projecties — `clipAngle: 90` snijdt de achterkant van de bol weg
 - `projection.rotate([lambda, phi, gamma])` — lambda is oost-west, phi is noord-zuid kantel
 - `pathGen({ type: 'Sphere' })` als oceaan-achtergrond; `geoGraticule()` voor het coördinatenraster
 - SVG `<defs>` met `radialGradient` en `feDropShadow` voor diepte en glans
 - `d3.scaleSqrt()` voor bubbles (perceptueel eerlijker dan lineair), `d3.scaleSequentialLog()` voor choropleth
 - `d3.arc()` voor taartdiagrammen direct in SVG
+
 ##### Globe-interactie & animatie
+
 - `requestAnimationFrame`-loop met delta-time voor vloeiende, frame-rate-onafhankelijke rotatie
 - Dot-product om te bepalen of een punt aan de voorzijde van de bol zit (`isVisible`)
 - Drag-sensitivity van 0.3 graden per pixel — hoger voelt chaotisch
 - `event.preventDefault()` nodig op `wheel` om pagina-scroll te blokkeren
 - Touch-events met `{ passive: true }` voor betere scroll-performance op mobiel
-##### Data & JavaScript-patronen
-- NDJSON parsen: `text.trim().split('\n').map(l => JSON.parse(l))`
-- TopoJSON numeric ID als join-sleutel — je kunt niet direct alpha-2 gebruiken
-- `Promise.all()` voor parallel ophalen van topologie en eventdata
-- `d3.color(hex).darker(0.5)` voor hover-kleur dynamisch berekend op de huidige vulkleur
-- `firstKnown()` helper: meest voorkomende waarde zoeken terwijl je "unknown" overslaat
-##### CSS & ontwerp
-- CSS custom properties als centraal design-token systeem — één plek wijzigen, overal bijgewerkt
-- Werken met een externe stijlgids als harde eis: alle waarden via tokens, geen uitzonderingen
-- SVG-stijlen via D3 `.attr()` zijn inline — ze overschrijven CSS-klassen, dus consistentie bewaken
-##### Architecturale inzichten
-- Render-functies per modus scheiden — één functie per tab maakt toevoegen en debuggen makkelijk
-- `getCountryFill(d)` als centrale dispatcher voorkomt code-duplicatie bij hover/restore-logica
-- `overlayGroup()` als factory-functie zorgt voor consistente `data-lon`/`data-lat` attributen voor `redraw()`
+
 ---
- 
+
+### week 3 — React-migratie & uitbreidingen
+
+#### Wat heb ik gedaan
+
+##### Migratie van vanilla HTML/JS naar React
+
+- Volledige herschrijving van de pagina van losse HTML/CSS/JS-bestanden naar een React-component boom
+- `initJoost()` imperatieve aanroep vervangen door React `useEffect` hooks
+- Alle D3-logica behoudt directe DOM-mutaties via refs — D3 en React's virtual DOM mengen via `useRef` zodat D3 de SVG-elementen beheert en React de omliggende UI
+- `initialized` ref voorkomt dubbele initialisatie in React StrictMode
+- `useCallback` gebruikt voor `stopAutoRotate` en `runMode` om onnodige re-renders te voorkomen
+- Stale closure-probleem opgelost: alle D3-event handlers (drag, wheel, animatielus) lezen uit `projRef.current` in plaats van de gesloten `proj` variabele uit de init-closure — dit was de oorzaak dat zoomen en slepen kapot gingen na wisselen van projectie
+
+##### Projectsplitsing in componenten
+
+- Monolithisch `Joost.jsx` opgesplitst in losse bestanden onder `src/components/world-map/`:
+  | Bestand | Verantwoordelijkheid |
+  |---|---|
+  | `index.jsx` → `Joost.jsx` (pages) | Datalaag: laden, periodewissel, state doorgeven |
+  | `GlobeMap.jsx` | SVG-canvas, D3-initialisatie, drag/zoom/rotatie, modus- en projectietabs |
+  | `mapModes.js` | Eén exportfunctie per kaartmodus + `MODE_RENDERERS` dispatcher |
+  | `CountryList.jsx` | Gesorteerde landenlijst met geanimeerde balken |
+  | `StatsBar.jsx` | Vier stat-kaartjes met inloop-animatie |
+  | `MapTooltip.jsx` | Hover-tooltip als pure React component |
+  | `Nav.jsx` | Breadcrumb-navigatie |
+  | `constants.js` | Alle kleuren, centroïdes, ALPHA2-mapping, moduslijst |
+  | `utils.js` | `aggregate()`, `loadData()`, `flag()`, `buildTooltipRows()`, `normalizeOS()`, `normalizeBrowser()` |
+
+- Elk kaartmodus-bestand exporteert één pure functie die een `ctx`-object ontvangt — een nieuwe modus toevoegen vereist alleen één functie en één regel in `MODE_RENDERERS`
+- Entry-bestand `src/entries/joost.jsx` aangepast naar correct relatief importpad (`../pages/Joost.jsx`)
+- CSS verplaatst van inline `<style>{CSS}</style>` constant naar apart `src/styles/joost.css` bestand en geïmporteerd via Vite
+
+##### Opschoning van de kaartmodi en extra secties
+
+- De visit-gerelateerde tabs zijn verwijderd uit de wereldkaart: `Bezoeken`, `Bezoeken+Lijnen`, `Bellen`, `Upload %`, `Taarten`, `Lijnen`, `Apparaat`, `OS` en `Browser`
+- De standaardmodus is teruggebracht naar een eenvoudiger visuele staat zonder bezoekenkleurvlakken of flow-animatie
+- De externe legenda onder de kaart en de losse sectie met `Recente events` zijn verwijderd
+- `EventFeed.jsx` en `MapLegendSection.jsx` zijn uit de componentstructuur gehaald omdat ze niet meer gebruikt werden
+
+##### Platte kaart (Kaart-modus)
+
+- Projectiewissel toegevoegd: 🌍 **Bol** (`d3.geoOrthographic`) ↔ 🗺️ **Kaart** (`d3.geoNaturalEarth1`)
+- `switchProjType()` vervangt de volledige projectie-instantie en herbouwt de SVG-structuur
+- Op de platte kaart: slepen = verschuiven (pan), scrollen = inzoomen naar cursorpositie
+- Auto-rotatie stopt bij overschakelen naar platte kaart en hervat bij terugkeer naar bol
+- Fly-to animatie uitgeschakeld in platte kaart modus (geen rotatie-concept)
+- Zoom op platte kaart werkt naar het cursorpunt toe: `translate` aangepast met schaalfactor
+
+##### Oneindige horizontale scroll (tiling) op platte kaart
+
+- Bij activeren van de platte kaart worden drie `<g class="tile-g">` groepen aangemaakt: één op offset `-worldWidth`, één op `0`, één op `+worldWidth`
+- `redrawAll()` werkt elk frame de `transform` van alle tile-groepen bij zodat pannen naadloos doorloopt
+- Graticule ook in drievoud getekend als `.graticule-tile` elementen
+- Landvullingen na een moduswissel gespiegeld van de eerste tile naar de andere twee
+- Achtergrond-rect (`#map-bg`) uitgebreid van `width=W` naar `width=12000, x=-5000` zodat het waterblauwe vlak de volledige zichtbare breedte bedekt, ook na ver pannen
+
+##### Lay-out: per-land lijst in het kaartpaneel
+
+- `CountryList` verplaatst van een losse sectie onder de kaart naar een rechterkolom **binnen** het kaartpaneel zelf
+- Twee-kolommen lay-out: `.map-globe-col` (flex 1, neemt resterende breedte) + `.map-country-col` (vaste breedte 280px)
+- Lijst toont nu alle landen gesorteerd op `uploadedFish` (in plaats van totale events, top 20)
+- Rangnummer (`#1`, `#2`…) toegevoegd per rij
+- Balken tonen nu alleen de upload-verhouding in plaats van upload + dismiss naast elkaar
+- Lijsthoogte gebonden aan `.map-body` hoogte via `overflow: hidden` + `flex: 1` — geen witruimte, geen overloop
+- `.map-body` krijgt `height: 520px` als enkelvoudige bron van waarheid voor de paneelhoogte
+
+#### Tijdsindeling
+
+| Onderdeel                                     | Geschatte tijd |
+| --------------------------------------------- | -------------- |
+| React-migratie & useEffect/useRef structuur   | ±2–3 uur       |
+| Componenten opsplitsen & imports herschrijven | ±2 uur         |
+| Platte kaart projectie & interactie           | ±1–2 uur       |
+| Oneindige tiling & achtergrond fix            | ±2–3 uur       |
+| Lay-out twee-kolommen & per-land in paneel    | ±1–2 uur       |
+| CSS herschrijven & design token cleanup       | ±1 uur         |
+| Stale closure bugfix (projRef)                | ±1 uur         |
+| **Totaal geschat**                            | **±10–14 uur** |
+
+#### Wat heb ik geleerd
+
+##### React + D3 integratie
+
+- D3 en React kunnen naast elkaar bestaan als D3 de SVG-inhoud volledig beheert via `useRef` en React de omliggende UI — nooit beide tegelijk de DOM laten muteren
+- `useRef` voor waarden die D3-callbacks nodig hebben zonder re-render te triggeren (`modeRef`, `projTypeRef`, `projRef`)
+- Stale closures zijn de meest voorkomende bug bij D3-in-React: event handlers die registreren tijdens `useEffect` sluiten over de initiële waarden — oplossing: altijd `ref.current` lezen in de handler zelf
+- `useCallback` met lege dependency array werkt niet als de callback interne state leest — gebruik een ref als spiegel van state
+
+##### Projectstructuur & onderhoudbaarheid
+
+- Het opsplitsen van één 1000-regel bestand in 11 losse bestanden maakt elke verantwoordelijkheid zelfstandig testbaar
+- Pure functies in `mapModes.js` (geen React, geen side-effects buiten D3) zijn eenvoudig uit te breiden zonder de component aan te raken
+- `constants.js` als single source of truth voor kleuren en centroïden voorkomt inconsistentie tussen componenten
+
+##### Geografische projecties & tiling
+
+- `d3.geoNaturalEarth1` heeft geen `clipAngle` en projecteert de hele wereld — ideaal voor platte weergave
+- Tiling vereist dat de `translate()` van de projectie nooit wordt gereset maar alleen wordt verschoven — de wereld-breedte in projectiepixels is `bounds(Sphere)[1][0] - bounds(Sphere)[0][0]`
+- Zoom naar cursorpunt: nieuwe translate = `cursorPx + (oldTranslate - cursorPx) * (newScale / oldScale)`
+
+##### Pagina omgezet naar volledig componentgebaseerde structuur
+
+- `index.jsx` (de pagina-entry onder `components/world-map/`) vervangen door `Joost.jsx` onder `src/pages/` — de pagina volgt nu hetzelfde patroon als `Mitchell.jsx`
+- Alle inline JSX-blokken uit de pagina gehaald en omgezet naar losse componenten onder `src/components/world-map/`:
+  | Nieuw bestand | Wat het vervangt |
+  |---|---|
+  | `PageHeader.jsx` | Inline `<header className="page-header">` blok |
+  | `PeriodToggle.jsx` | Inline `<div className="period-bar">` blok |
+  | `MapLegendSection.jsx` | Inline legenda `<section>` blok |
+  | `PageFooter.jsx` | Inline `<footer className="page-footer">` blok |
+  | `useJoostData.js` | Data-fetching logica (useState + useEffect + switchPeriod) |
+
+- `Joost.jsx` bevat nu alleen imports, de `useJoostData` hook en JSX-aanroepen naar componenten — geen inline markup meer
+- Data-logica verplaatst naar een custom hook `useJoostData.js`: laadt topo + events parallel, berekent aggregaten, exporteert `switchPeriod` en alle afgeleide state als één object
+
+##### Gedeelde navigatiebalk hersteld
+
+- Branded `<nav className="navbar">` blok volledig verwijderd uit de pagina — enkel `<Nav current="joost" />` blijft over
+- `Nav.jsx` gebruikt React Router `NavLink` met `aria-current="page"` voor actieve stijling
+- Fout in `Nav.jsx` gecorrigeerd: route voor Joost stond op `/world-map` in plaats van `/joost`, waardoor de actieve staat nooit werd gezet
+- `nav-shared.css` wordt geladen via `<link>` in `index.html` — één keer globaal, geldig op alle pagina's
+- `.vdb-nav`-blok volledig verwijderd uit `joost.css` zodat `nav-shared.css` niet meer wordt overschreven
+
+##### CSS scope-fix: gedeelde nav beschermd
+
+- Globale reset in `joost.css` (`*, *::before, *::after` en `body {}`) omgezet naar `.joost-page *` en `.joost-page {}` zodat de reset alleen van toepassing is binnen de Joost-pagina
+- Alle pagina-inhoud (behalve `<Nav>`) gewrapped in `<div className="joost-page">` in `Joost.jsx`
+- Duplicate `:root` blok en Google Fonts `@import` verwijderd uit `joost.css` — beide al aanwezig in `visdeurbel-tokens.css` en `index.html`
+
+##### Volledige huisstijl-conformiteit alle kleuren
+
+- Alle hardgecodeerde hex-waarden in `joost.css`, `constants.js`, `mapModes.js` en `utils.js` vervangen door officiële Visdeurbel design tokens
+- `joost.css` gebruikt nu uitsluitend `var(--...)` tokens en `color-mix(in srgb, var(--color-...) X%, transparent)` voor opacity-varianten — geen enkel raw hex-getal meer
+- Kleurmapping in `constants.js`:
+  | Was | Nu | Token |
+  |---|---|---|
+  | `#2196F3` (Baars) | `#1eacb0` | `--color-teal` |
+  | `#FF9800` (Brasem) | `#f0af00` | `--color-gold` |
+  | `#9C27B0` (Karper) | `#9b74ff` | `--color-purple-bell` |
+  | `#F44336` (Snoekbaars) | `#ff80b9` | `--color-pink` |
+  | `#795548` (Paling) | `#01463c` | `--color-green-dark` |
+  | `#9E9E9E` (unknown) | `#c0a8ff` | `--color-purple` |
+  | `#B0BEC5` / `#607D8B` (Overig/fallback) | `#c0a8ff` | `--color-purple` |
+  | `#7B4FBF` (mobiel) | `#9b74ff` | `--color-purple-bell` |
+  | `#F5A623` (desktop) | `#f0af00` | `--color-gold` |
+  | `#5C35A8` (nacht) | `#9b74ff` | `--color-purple-bell` |
+  | `#F5C842` (ochtend) | `#f0af00` | `--color-gold` |
+  | `#E8896A` (middag) | `#1eacb0` | `--color-teal` |
+  | `#3A7D44` (avond) | `#ff80b9` | `--color-pink` |
+  | `#C8E6D0 → #1B4332` (choropleth) | `#c8ebe6 → #01463c` | teal-tint → `--color-green-dark` |
+  | `#d73027 → #1a9850` (upload rate) | `#ff80b9 → #1eacb0` | `--color-pink` → `--color-teal` |
+  | `#ffffff` (flow-particle) | `#fdf7ef` | `--color-off-white` |
+
+- OS- en browserkleuren zijn platform-identiteitskleuren (Windows blauw, Android groen etc.) en zijn bewust behouden — alleen `Overig` is vervangen door `--color-purple`
+
+##### Laatste opschoning van de wereldkaart
+
+- De visit-based kaartmodi en de bijbehorende tabbladen zijn verwijderd uit `MAP_MODES`
+- De wereldkaart start nu direct in een eenvoudige restmodus zonder bezoekenkleuren of flow-animatie
+- De losse legenda buiten de kaart en de `Recente events`-sectie zijn verwijderd om de pagina compacter te maken
+- `EventFeed.jsx` en `MapLegendSection.jsx` zijn uit de componentstructuur gehaald omdat ze geen rol meer spelen in de UI
+
+#### Tijdsindeling
+
+| Onderdeel                                          | Geschatte tijd |
+| -------------------------------------------------- | -------------- |
+| React-migratie & useEffect/useRef structuur        | ±2–3 uur       |
+| Componenten opsplitsen & imports herschrijven      | ±2 uur         |
+| Platte kaart projectie & interactie                | ±1–2 uur       |
+| Oneindige tiling & achtergrond fix                 | ±2–3 uur       |
+| Lay-out twee-kolommen & per-land in paneel         | ±1–2 uur       |
+| Pagina naar volledig componentgebaseerde structuur | ±1–2 uur       |
+| `useJoostData` custom hook                         | ±30 min        |
+| Navigatie herstellen & route-fix                   | ±30 min        |
+| CSS scope-fix `.joost-page`                        | ±30 min        |
+| Volledige huisstijl-audit & kleurvervanging        | ±2–3 uur       |
+| Laatste opschoning van bezoekmodi en extra UI      | ±1 uur         |
+| **Totaal geschat**                                 | **±15–21 uur** |
+
+#### Wat heb ik geleerd
+
+##### React + D3 integratie
+
+- D3 en React kunnen naast elkaar bestaan als D3 de SVG-inhoud volledig beheert via `useRef` en React de omliggende UI — nooit beide tegelijk de DOM laten muteren
+- `useRef` voor waarden die D3-callbacks nodig hebben zonder re-render te triggeren (`modeRef`, `projTypeRef`, `projRef`)
+- Stale closures zijn de meest voorkomende bug bij D3-in-React: event handlers die registreren tijdens `useEffect` sluiten over de initiële waarden — oplossing: altijd `ref.current` lezen in de handler zelf
+- `useCallback` met lege dependency array werkt niet als de callback interne state leest — gebruik een ref als spiegel van state
+
+##### Projectstructuur & onderhoudbaarheid
+
+- Het opsplitsen van één 1000-regel bestand in 11 losse bestanden maakt elke verantwoordelijkheid zelfstandig testbaar
+- Pure functies in `mapModes.js` (geen React, geen side-effects buiten D3) zijn eenvoudig uit te breiden zonder de component aan te raken
+- `constants.js` als single source of truth voor kleuren en centroïden voorkomt inconsistentie tussen componenten
+- Een pagina die alleen imports en component-aanroepen bevat is aanzienlijk makkelijker te begrijpen dan een pagina met gemengde markup, data en logica
+- Custom hooks (`useJoostData`) zijn de React-idiomatische manier om state-logica uit een component te halen zonder externe state-management libraries
+
+##### Geografische projecties & tiling
+
+- `d3.geoNaturalEarth1` heeft geen `clipAngle` en projecteert de hele wereld — ideaal voor platte weergave
+- Tiling vereist dat de `translate()` van de projectie nooit wordt gereset maar alleen wordt verschoven — de wereld-breedte in projectiepixels is `bounds(Sphere)[1][0] - bounds(Sphere)[0][0]`
+- Zoom naar cursorpunt: nieuwe translate = `cursorPx + (oldTranslate - cursorPx) * (newScale / oldScale)`
+
+##### CSS-scope & cascade-conflicten
+
+- Globale resets (`*, body {}`) in component-specifieke stylesheets breken altijd gedeelde componenten die later op dezelfde pagina worden geladen
+- `color-mix(in srgb, var(--color-x) N%, transparent)` is de moderne CSS-manier om opacity-varianten van design tokens te maken zonder aparte variabelen te definiëren
+- Stylesheets in `public/` kunnen niet worden geïmporteerd via JS/ESM — alleen via `<link>` in HTML of `useStylesheet` hook
+
+##### Design tokens consequent toepassen
+
+- Alle kleuren door tokens vervangen dwingt tot nadenken over wat een kleur _betekent_ (nacht = paars, ochtend = goud) in plaats van wat het er uitziet — het resultaat is een visueel coherenter geheel
+- Platform-identiteitskleuren (Windows, Chrome, etc.) zijn een uitzondering op de huisstijlregel: ze communiceren herkenbaarheid, geen merkwaarde
+
+---
+
 ## Problemen & Oplossingen
- 
-| Probleem | Oplossing |
-|---|---|
-| Animatielus bleef draaien na laden nieuwe sessie — meerdere lussen stapelden op, circuit werd traag | `setupPlayback` geeft een `destroy()` terug die `cancelAnimationFrame` aanroept; aanroepen vóór elke nieuwe laadactie |
-| PiP `AbortError`: `play()` onderbroken door nieuw laden | Gewacht op `canplay`-event voordat `play()` werd aangeroepen op een verse `srcObject` |
-| Canvas kromp naar links-boven bij responsive maken | Renderer intern op vaste 800×600 houden en canvas via CSS uitrekken met `width: 100% !important` en `padding-bottom: 75%` |
-| Bandtype toonde verkeerde stint | Stint-matching gebruikt nu `lap_end === pitLap` in plaats van inclusieve ranges met off-by-one fouten |
-| Teamradio gaf `ERR_CACHE_READ_FAILURE` | `?_=${Date.now()}` toegevoegd aan de URL om caching te omzeilen |
-| Laadscherm toonde over een leeg Three.js canvas | Scène eerst bouwen, dan pas onthullen — sprite verwijderen terwijl de scène al leeg was veroorzaakte een zwart scherm |
-| Globe-outline bleef statisch bij zoomen — cirkel schoof over de bol heen | `#globe-shine` en `#globe-outline` worden nu elke frame opnieuw getekend in `redraw()` via `pathGen({ type: 'Sphere' })` |
-| GitHub weigerde push vanwege bestanden > 100 MB | Git LFS gebruikt voor `event-maand.json` (274 MB) en `website_event-maand.csv` (136 MB); oude commits herschreven via `git lfs migrate` |
- 
----
- 
-## Bronnen & AI-gebruik
- 
-### Gebruikte bronnen
-- OpenF1 API documentatie — https://openf1.org/
-- Three.js documentatie — https://threejs.org/docs/
-- D3.js documentatie — https://d3js.org/
-- TopoJSON / world-atlas — https://github.com/topojson/world-atlas
-- MDN Web Docs — voor Web API referenties (PiP, captureStream, AudioContext, wheel events)
-- Visdeurbel stijlgids — Figma bestand `qZHuYUoqOr02S5jao29b7a`, mei 2026
-- F1 teamlogo's — Formula1.com media CDN
-- Rijder-headshots — geserveerd door OpenF1
-### AI-gebruik (Claude)
-Claude is tijdens beide projecten gebruikt als programmeerassistent. Specifiek nuttig voor:
- 
-- Schrijven van de rate-limited `apiFetch()` helper
-- Raycasting-wiskunde voor klikdetectie op 3D-bolletjes
-- Debuggen waarom PiP een `AbortError` gooide
-- Eerste opzet van de rijder-trail overlay met vertex-gekleurde geometrie
-- CSS refactoring (responsive breakpoints)
-- Opzet en uitwerking van de D3-wereldbol
-- Alle tien kaartmodi en hun tooltip-logica
-- Omzetting van het volledige CSS-systeem naar de officiële Visdeurbel stijlgids-tokens
-Waar Claude een aanpak suggereerde, heb ik dit doorgelezen, begrepen en vervolgens herschreven in mijn eigen stijl aangepast aan de specifieke codebase. Alle architecturale beslissingen — modules splitsen, het tower-systeem, de scheiding van data/scène/camera/afspeellogica, de keuze voor D3 orthografische projectie, de tien kaartmodi — zijn van mijzelf. De animatielus, de coördinaatnormalisatie voor het circuit, de interval-matchlogica, de rondegrafiek, het podiumlayout en alle easter eggs zijn door mij geschreven.
- 
----
- 
-## Mogelijke vervolgstappen
-- Responsiveness verbeteren voor smallere schermen
-- Echte API-endpoint koppelen in plaats van statische JSON-bestanden
-- Animaties toevoegen bij periodewissel (morph van datapunten)
-- Toegankelijkheid (a11y): ARIA-labels op SVG-elementen, toetsenbordnavigatie
-- Meer vissoorten toevoegen aan de `FISH_COLORS`-mapping
-- Unit tests schrijven voor de `aggregate()`-functie
+
+| Probleem                                             | Oorzaak                                                                       | Oplossing                                                   |
+| ---------------------------------------------------- | ----------------------------------------------------------------------------- | ----------------------------------------------------------- |
+| Zoomen/slepen kapot na projectiewissel               | Event handlers sloten over initiële `proj` variabele                          | Alle handlers herschreven om `projRef.current` te lezen     |
+| `ALPHA2_TO_NUMERIC` niet gevonden                    | Oude `constants.js` (zonder exports) gekopieerd naar `components/`            | Vervangen door versie met `export const` op elke declaratie |
+| Witte ruimte naast platte kaart                      | `#map-bg` rect alleen zo breed als de viewBox                                 | Rect uitgebreid naar `x=-5000, width=12000`                 |
+| Per-land lijst strekt het paneel uit                 | Geen hoogte-beperking op `.map-body`                                          | `height: 520px` op `.map-body`, `overflow: hidden` op kolom |
+| Import fout in `joost.jsx` entry                     | Pad `./pages/world-map` niet `../pages/Joost`                                 | Relatief pad gecorrigeerd naar `../pages/Joost.jsx`         |
+| Gedeelde nav krijgt verkeerde achtergrondkleur       | `joost.css` definieerde `.vdb-nav` opnieuw met `var(--bg-page)`               | `.vdb-nav` blok volledig verwijderd uit `joost.css`         |
+| Globale reset brak stijl van gedeelde nav            | `*, body {}` in `joost.css` waren niet gescoord                               | Reset omgezet naar `.joost-page *, .joost-page {}`          |
+| Joost-tab in nav nooit actief                        | Route in `Nav.jsx` stond op `/world-map`, pagina op `/joost`                  | Route gecorrigeerd naar `/joost` in `Nav.jsx`               |
+| `nav-shared.css` kon niet worden geïmporteerd via JS | Bestand staat in `public/` — Vite staat geen ESM-imports toe vanuit `public/` | `<link rel="stylesheet">` toegevoegd in `index.html`        |
+| Bezoekmodi en losse UI-secties verwijderd            | `joost.md` en de wereldkaart bevatten nog oude tabs/secties                   | Tabs, externe legenda en recente events-feed opgeschoond    |
