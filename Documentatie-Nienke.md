@@ -41,4 +41,19 @@ Cursus JavaScript met Jad. Dit hielp met het herinneren van de basis van Javascr
 
 Feedback Sanne: klein visje ipv een hele nieuwe die uitsteekt van de tabel. Table gebruiken voor semantiek en toegankelijkheid. Dat helpt waarschijnlijk ook met tabben.
 
-Verder heb ik het design aangepast van waar ik mee bezig was na de feedback van Cyc en Sanne.
+Verder heb ik het design aangepast van waar ik mee bezig was na de feedback van Cyd en Sanne.
+
+
+# Week 3
+Feedback studio moan:
+
+Beetje onoverzichtelijk nog, kan ik doen met de grote van de vis, bar graph en dan 1 vis eropdoet, en niet verticaal centreren. Het leest nog beetje onduidelijk maak het fool-proof en nog steeds zo vrolijk oogt. Misschien de andere kant op zwemmen. Tweede versie is wel beter. Iets van bubbeltjes We mogen best creatief bedenken voor visuele vormgeving, bijv de 3 tips voor het spotten van de vis, dus bijv de fiets en romeinse helm etc De hover is prima, maar als er over heen hover.
+
+De opdrachtgever vond dat we al erg ver waren in het proces en was erg enthousiast. Maar vond dat we nog wat meer in de huisstijl van de Visdeurbel konden werken. Dat is met kleuren en fonts, maar ook op het gebied van aandacht vasthouden met animaties en simpele weergaves van de data.
+
+Deze week hebben we vooral onze projecten omgezet naar React, hier hebben we ook een cursus van Victor over gevolgd, waar we ons vooral hebben verdiept in Hooks.
+Verder heb ik deze week de feedback van studio MOAN toegepast aan mijn ontwerp:
+
+
+
+Ik heb nu een table van de html gemaakt, waardoor het semantisch is. hieraan heb ik ook al toegankelijkheid toegevoegd, zodat mensen met een screenreader hier ook doorheen konden tabben. Ik heb nu scroll driven animations, waar de staafdiagram uit-scaled  als de tabel in beeld komt scrollen. Er zwemt een vis voor, die het meest gespot is in dat uur.
