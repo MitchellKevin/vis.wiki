@@ -250,3 +250,40 @@ Alles staat in het midden, kijk ook naar de whitespace eromheen. Geen tekst cent
 
 ## Extra feedback
 De opdrachtgever vond dat we al erg ver waren in het proces en was erg enthousiast. Maar vond dat we nog wat meer in de huisstijl van de Visdeurbel konden werken. Dat is met kleuren en fonts, maar ook op het gebied van aandacht vasthouden met animaties en simpele weergaves van de data.
+
+
+Tweede tussentijds gesprek MOAN(visdeurbel)
+
+* Wereldbol is heel vet, 3D is beter dan wereldkaartje
+* Lijkt een beetje alsof de wereld samenkomt
+* Titel geeft boven bijv Verenigde Staten
+* Scroll bij de landen iets duidelijker maken 
+* Wereld bool iets meer inzoomen
+* Graag de lijnen gelijk
+* Menu en legenda iets meer in zicht brengt
+* Utrecht bel icoontje
+* Misschien iets met ding dong
+* Liever geen kader
+* Roze bolletjes leuk, maar Utrecht moet eruit springen
+* Blauw van het water iets meer visdeurbel kan doen
+* Belangrijkst leesbaar maken
+
+
+Julius
+* Dis is een ruimte waar data ingeladen wordt
+* Kan je aanvingen maar niet echt
+* Mooie foto ziet als je op de vis klikt ipv hetzelfde plaatje
+* Wat wil ik nou precies vertellen moet je jezelf aanvragen(voor iedereen is dit)
+* Probeer iets meer 1 geheel te maken
+* Iets meer dan de slider die we al hebben 
+* Zou de check wil doen
+
+Nienke:
+* Het is lijkt meer welke is het snelst
+* Animatie iets minder subtiel maken
+* Bij de vorige meer een water gevoel
+* Mogelijk kwart draaien
+* Hoe wil je dit tonen? Is nog een slag te maken in design
+* Je kan niet in 1 klap de braas zien
+* Misschien iets met de tijd doen dus zon ondergaan op gaan
+* Meer leesbaar, cool laten zien moet nu de focus op liggen
