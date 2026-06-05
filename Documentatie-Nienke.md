@@ -53,6 +53,10 @@ Verder kreeg ik feedback van Sanne op mijn ontwerp. Hij had het idee om een klei
 
 Op basis van de feedback van zowel Cyd als Sanne heb ik mijn ontwerp verder aangepast en verfijnd voor de meeting met Studio MOAN op vrijdag.
 
+<img width="250" alt="timeline-original" src="https://github.com/user-attachments/assets/72ef40b3-d93a-40ff-b78c-cc7ab7b5f25b" />
+<img width="250" alt="timeline-pink" src="https://github.com/user-attachments/assets/8a30bbb0-5498-4c1e-903d-26f920802b3c" />
+
+
 Aan het einde van deze week hebben we een feedback moment gehad met Studio MOAN. Zij waren erg enthousiast over onze voortgang en vonden dat we al ver waren in het proces. Wel gaven ze aan dat mijn ontwerp nog wat onoverzichtelijk was. Ze adviseerden om duidelijker onderscheid te maken in de visualisatie, bijvoorbeeld door beter gebruik te maken van de grootte van de vis en de opbouw van de bar graph. Ook gaven ze aan dat de informatie nog iets meer fool-proof mocht worden, terwijl het ontwerp wel de vrolijke uitstraling van de Visdeurbel moest behouden.
 
 Daarnaast kregen we de vrijheid om creatiever om te gaan met de visuele vormgeving. Als voorbeeld noemden zij de tips voor het spotten van vissen, waarbij illustraties zoals een fiets of een Romeinse helm gebruikt kunnen worden. Ook vonden zij de hover-interactie goed werken.
