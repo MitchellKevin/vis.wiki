@@ -65,8 +65,10 @@ Daarnaast kregen we de vrijheid om creatiever om te gaan met de visuele vormgevi
 Naast het verwerken van feedback hebben we deze week onze projecten omgezet naar React. Hiervoor hebben we een cursus van Victor gevolgd, waarin we ons vooral hebben verdiept in het werken met Hooks.
 
 Op basis van alle ontvangen feedback van Studio MOAN, Cyd, Jad en Sanne, heb ik mijn ontwerp verder ontwikkeld. Ik heb de visualisatie opgebouwd als een HTML-table, waardoor deze semantisch correct is en beter toegankelijk wordt. Hieraan heb ik al toegankelijkheids eisen toegevoegd, zodat gebruikers met een screenreader door de verschillende table cellen kan navigeren. Deze is in eerste instantie nog statisch, ik wilde eerst kijken hoe de HTML tag werkte, aangezien ik deze nog nooit had gebruikt. 
-<img width="250" alt="boring-table" src="https://github.com/user-attachments/assets/1377639e-7fad-4603-9071-8cd021e546ef" />
+
+<img width="350" alt="boring-table" src="https://github.com/user-attachments/assets/1377639e-7fad-4603-9071-8cd021e546ef" />
 
 Daarna heb ik geëxperimenteerd met scroll-driven animations, waarbij de staafdiagram uit schaalt wanneer de tabel in beeld komt. Ook zwemt er nu een vis voor de grafiek langs die aangeeft welke vissen het meest zijn gespot in dat uur. Dit heb ik toegevoegd om de diagram door de staven meteen leesbaar te maken, maar ook de speelsheid die je verwacht van de Visdeurbel website.
-<img width="250" alt="scroll-based-table" src="https://github.com/user-attachments/assets/960db4da-00d2-41aa-bbf3-7038a087e120" />
+
+<img width="350" alt="scroll-based-table" src="https://github.com/user-attachments/assets/960db4da-00d2-41aa-bbf3-7038a087e120" />
 
