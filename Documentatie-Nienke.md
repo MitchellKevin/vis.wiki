@@ -70,5 +70,5 @@ Op basis van alle ontvangen feedback van Studio MOAN, Cyd, Jad en Sanne, heb ik 
 
 Daarna heb ik geëxperimenteerd met scroll-driven animations, waarbij de staafdiagram uit schaalt wanneer de tabel in beeld komt. Ook zwemt er nu een vis voor de grafiek langs die aangeeft welke vissen het meest zijn gespot in dat uur. Dit heb ik toegevoegd om de diagram door de staven meteen leesbaar te maken, maar ook de speelsheid die je verwacht van de Visdeurbel website.
 
-<img width="350" alt="scroll-based-table" src="https://github.com/user-attachments/assets/960db4da-00d2-41aa-bbf3-7038a087e120" />
+<img width="450" alt="scroll-based-table" src="https://github.com/user-attachments/assets/960db4da-00d2-41aa-bbf3-7038a087e120" />
 
