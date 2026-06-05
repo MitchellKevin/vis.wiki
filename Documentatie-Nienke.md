@@ -81,3 +81,11 @@ Daarna heb ik geëxperimenteerd met scroll-driven animations, waarbij de staafdi
 
 <img width="450" alt="scroll-based-table" src="https://github.com/user-attachments/assets/960db4da-00d2-41aa-bbf3-7038a087e120" />
 
+
+---
+
+# Week 4
+To do:
+- Alles vanaf een datapunt ophalen in een keer.
+- Popover ipv div/span bij hover.
+- yuh
