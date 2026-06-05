@@ -1,6 +1,9 @@
 # 18-05-26
 Vandaag hoorden we onze opdracht en groepen. En hebben een aantal vragen opgezet voor de opdrachtgever. Voor de eerste week is de opdrachtgever Cyd Stumpel. Ze heeft ons de details van de opdracht uitgelegd en wij hebben onze vragen kunnen stellen en de antwoorden genoteerd. Verder heeft ze laten zien hoe de data van de visdeurbel gebruikt kan worden op de site en zelf wat voorbeelden laten zien van wat we zouden kunnen doen met de opdracht. De opdrachtgevers in Utrecht, Studio Moan, zijn deze week nog niet beschikbaar, ze zullen ons volgende week dinsdag een mail sturen over ons eerste contact moment.
 
+
+---
+
 # 20-05-26
 Vandaag heb ik gewerkt aan verschillende conceptschetsen. Hiermee heb ik ook meteen aan mijn leerdoel gewerkt: meer variëren in mijn ontwerpfase. Normaal heb ik snel één idee in mijn hoofd dat ik meteen wil uitwerken. Ik merk alleen dat dit me soms beperkt, omdat ik dan minder andere opties bekijk die misschien beter zijn. Door nu meerdere schetsen te maken, dwing ik mezelf om breder te denken en verschillende richtingen te onderzoeken voordat ik een keuze maak.
 
@@ -13,6 +16,8 @@ Daarnaast heb ik in Blender een 3D-model gemaakt van een vishaak, omdat we geen 
 
 Ook ben ik begonnen met het digitaliseren van één van de ideeën. Dit is een soort staafdiagram waarbij vissen per uur langs zwemmen om de data weer te geven. Ik ben nu aan het kijken hoe ik dit idee het beste kan uitwerken en hoe het er visueel duidelijk en aantrekkelijk uit kan zien. En hoe ik mijn idee goed digitaal kan maken.
 
+
+---
 
 # 21-05-26
 Ik ben vandaag begonnen met een meeting met Vasilis over het ontwerpproces. Hier vertelde hij hoe je 40 verschillende schetsen in 1 minuut kan maken, om jezelf te dwingen om met creatieve ideeën te komen. Verschillende varianten maken van hetzelfde idee telt ook als variatie, want soms is een idee al gewoon heel goed. Het is handig voor mij om bewuster keuzes maken, en dit ook te documenteren! Het zit niet alleen in het begin, maar in elke ontwerpkeuze kan je werken aan dat leerdoel. Alleen in je hoofd iets bedenken kan, maar met fysiek iets uitwerken krijg je vaak ook weer onverwachte inzichten. Maken is ook onderzoek doen. Je kan dan screenshots of forks maken om te vergelijken met elkaar. Laat mensen meekijken. Als je alleen werkt, dan ben je gelimiteerd aan je eigen brein en conventies. In ons team is het sowieso een goed idee om wat meer met elkaar mee te kijken.
@@ -27,33 +32,36 @@ Vandaag heb ik aan de tijdlijn css toegevoegd. Dit is nog een beetje experimente
 <img width="400" alt="tijdlijn-start" src="https://github.com/user-attachments/assets/2827244d-acf8-4493-a6d1-94a0a8b04775" />
 
 
+---
+
 # 26-05-26
 Gesprek met Jad:
 Denk aan de toegangelijkheid: tooltips als popover. Tabindex zodat je door de verschillende uren heen kan tabben. Misschien voor blinden iets van een percentage, omdat ze het visueel niet zien. Ik ben van plan om dit wel te doen, maar aangezien we nu nog in de ontwerpfase zitten, is het voor nu nog niet mijn prioriteit. Ik wil meer varieren, zodat ik verschillende opties aan de opdrachtgever kan laten zien.
 
 
+---
+
 # Week 2
-Gesprek met Jad:
-Denk aan de toegangelijkheid: tooltips als popover. Tabindex zodat je door de verschillende uren heen kan tabben. Misschien voor blinden iets van een percentage, omdat ze het visueel niet zien. Ik ben van plan om dit wel te doen, maar aangezien we nu nog in de ontwerpfase zitten, is het voor nu nog niet mijn prioriteit. Ik wil meer varieren, zodat ik verschillende opties aan de opdrachtgever kan laten zien.
-Verder heeft jad een kleine cursus gegeven over React, dit was erg fijn, want ik heb nog nooit gewerkt met React.
 
-Cursus JavaScript met Jad. Dit hielp met het herinneren van de basis van Javascript. dit valt snel weg dus dit was erg fijn.
+Deze week heb ik verschillende gesprekken en cursussen gevolgd die mij hebben geholpen bij het project en mijn eigen ontwikkeling.
 
-Feedback Sanne: klein visje ipv een hele nieuwe die uitsteekt van de tabel. Table gebruiken voor semantiek en toegankelijkheid. Dat helpt waarschijnlijk ook met tabben.
+Tijdens een gesprek met Jad kregen we feedback op het gebied van toegankelijkheid. Hij gaf aan dat tooltips beter als popovers kunnen worden opgebouwd en dat het belangrijk is om tabindex toe te voegen, zodat gebruikers door de verschillende uren heen kunnen tabben. Ook gaf hij als voorbeeld dat het voor blinden handig kan zijn om percentages of andere tekstuele informatie toe te voegen, omdat zij de visualisatie niet kunnen zien. Ik ben van plan om hier rekening mee te houden, maar omdat we ons nog in de ontwerpfase bevinden, ligt mijn focus nu eerst op het maken en vergelijken van verschillende ontwerpvarianten. Dit sluit ook aan bij mijn leerdoel om meer te variëren tijdens het ontwerpproces.
 
-Verder heb ik het design aangepast van waar ik mee bezig was na de feedback van Cyd en Sanne.
+Daarnaast heeft Jad een kleine cursus over React gegeven. Dit was erg fijn, omdat ik nog nooit eerder met React had gewerkt. Ook volgden we een JavaScript-cursus waarin de basis weer werd opgefrist. Dit was nuttig, omdat deze kennis snel wegzakt als je er een tijd niet mee werkt.
 
+Verder kreeg ik feedback van Sanne op mijn ontwerp. Hij had het idee om een klein visje te gebruiken in plaats van een nieuwe vis die buiten de tabel uitsteekt. Ook zei hij dat ik beter een HTML-table kan gebruiken in plaats van divs, vanwege de semantiek.
+
+Op basis van de feedback van zowel Cyd als Sanne heb ik mijn ontwerp verder aangepast en verfijnd voor de meeting met Studio MOAN op vrijdag.
+
+Aan het einde van deze week hebben we een feedback moment gehad met Studio MOAN. Zij waren erg enthousiast over onze voortgang en vonden dat we al ver waren in het proces. Wel gaven ze aan dat mijn ontwerp nog wat onoverzichtelijk was. Ze adviseerden om duidelijker onderscheid te maken in de visualisatie, bijvoorbeeld door beter gebruik te maken van de grootte van de vis en de opbouw van de bar graph. Ook gaven ze aan dat de informatie nog iets meer fool-proof mocht worden, terwijl het ontwerp wel de vrolijke uitstraling van de Visdeurbel moest behouden.
+
+Daarnaast kregen we de vrijheid om creatiever om te gaan met de visuele vormgeving. Als voorbeeld noemden zij de tips voor het spotten van vissen, waarbij illustraties zoals een fiets of een Romeinse helm gebruikt kunnen worden. Ook vonden zij de hover-interactie goed werken.
+
+
+---
 
 # Week 3
-Feedback studio moan:
 
-Beetje onoverzichtelijk nog, kan ik doen met de grote van de vis, bar graph en dan 1 vis eropdoet, en niet verticaal centreren. Het leest nog beetje onduidelijk maak het fool-proof en nog steeds zo vrolijk oogt. Misschien de andere kant op zwemmen. Tweede versie is wel beter. Iets van bubbeltjes We mogen best creatief bedenken voor visuele vormgeving, bijv de 3 tips voor het spotten van de vis, dus bijv de fiets en romeinse helm etc De hover is prima, maar als er over heen hover.
+Naast het verwerken van feedback hebben we deze week onze projecten omgezet naar React. Hiervoor hebben we een cursus van Victor gevolgd, waarin we ons vooral hebben verdiept in het werken met Hooks.
 
-De opdrachtgever vond dat we al erg ver waren in het proces en was erg enthousiast. Maar vond dat we nog wat meer in de huisstijl van de Visdeurbel konden werken. Dat is met kleuren en fonts, maar ook op het gebied van aandacht vasthouden met animaties en simpele weergaves van de data.
-
-Deze week hebben we vooral onze projecten omgezet naar React, hier hebben we ook een cursus van Victor over gevolgd, waar we ons vooral hebben verdiept in Hooks.
-Verder heb ik deze week de feedback van studio MOAN toegepast aan mijn ontwerp:
-
-
-
-Ik heb nu een table van de html gemaakt, waardoor het semantisch is. hieraan heb ik ook al toegankelijkheid toegevoegd, zodat mensen met een screenreader hier ook doorheen konden tabben. Ik heb nu scroll driven animations, waar de staafdiagram uit-scaled  als de tabel in beeld komt scrollen. Er zwemt een vis voor, die het meest gespot is in dat uur.
+Op basis van alle ontvangen feedback van Studio MOAN, Cyd, Jad en Sanne, heb ik mijn ontwerp verder ontwikkeld. Ik heb de visualisatie opgebouwd als een HTML-table, waardoor deze semantisch correct is en beter toegankelijk wordt. Hieraan heb ik al toegankelijkheids eisen toegevoegd, zodat gebruikers met een screenreader door de verschillende table cellen kan navigeren. Daarnaast heb ik scroll-driven animations toegevoegd, waarbij de staafdiagram uit schaalt wanneer de tabel in beeld komt. Ook zwemt er nu een vis voor de grafiek langs die aangeeft welke vissen het meest zijn gespot in dat uur.
