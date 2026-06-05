@@ -14,6 +14,8 @@ Daarnaast heb ik in Blender een 3D-model gemaakt van een vishaak, omdat we geen 
 <img width="250" alt="schetsen-3" src="https://github.com/user-attachments/assets/01087f40-62a2-4eec-9f94-8d8a6e45296c" />
 <img width="250" alt="vishaak" src="https://github.com/user-attachments/assets/74abae10-ad6b-4692-bc48-daa8863c3662" />
 
+<br>
+
 Ook ben ik begonnen met het digitaliseren van één van de ideeën. Dit is een soort staafdiagram waarbij vissen per uur langs zwemmen om de data weer te geven. Ik ben nu aan het kijken hoe ik dit idee het beste kan uitwerken en hoe het er visueel duidelijk en aantrekkelijk uit kan zien. En hoe ik mijn idee goed digitaal kan maken.
 
 
@@ -56,6 +58,7 @@ Op basis van de feedback van zowel Cyd als Sanne heb ik mijn ontwerp verder aang
 <img width="250" alt="timeline-original" src="https://github.com/user-attachments/assets/72ef40b3-d93a-40ff-b78c-cc7ab7b5f25b" />
 <img width="250" alt="timeline-pink" src="https://github.com/user-attachments/assets/8a30bbb0-5498-4c1e-903d-26f920802b3c" />
 
+<br>
 
 Aan het einde van deze week hebben we een feedback moment gehad met Studio MOAN. Zij waren erg enthousiast over onze voortgang en vonden dat we al ver waren in het proces. Wel gaven ze aan dat mijn ontwerp nog wat onoverzichtelijk was. Ze adviseerden om duidelijker onderscheid te maken in de visualisatie, bijvoorbeeld door beter gebruik te maken van de grootte van de vis en de opbouw van de bar graph. Ook gaven ze aan dat de informatie nog iets meer fool-proof mocht worden, terwijl het ontwerp wel de vrolijke uitstraling van de Visdeurbel moest behouden.
 
@@ -71,6 +74,8 @@ Naast het verwerken van feedback hebben we deze week onze projecten omgezet naar
 Op basis van alle ontvangen feedback van Studio MOAN, Cyd, Jad en Sanne, heb ik mijn ontwerp verder ontwikkeld. Ik heb de visualisatie opgebouwd als een HTML-table, waardoor deze semantisch correct is en beter toegankelijk wordt. Hieraan heb ik al toegankelijkheids eisen toegevoegd, zodat gebruikers met een screenreader door de verschillende table cellen kan navigeren. Deze is in eerste instantie nog statisch, ik wilde eerst kijken hoe de HTML tag werkte, aangezien ik deze nog nooit had gebruikt. 
 
 <img width="350" alt="boring-table" src="https://github.com/user-attachments/assets/1377639e-7fad-4603-9071-8cd021e546ef" />
+
+<br>
 
 Daarna heb ik geëxperimenteerd met scroll-driven animations, waarbij de staafdiagram uit schaalt wanneer de tabel in beeld komt. Ook zwemt er nu een vis voor de grafiek langs die aangeeft welke vissen het meest zijn gespot in dat uur. Dit heb ik toegevoegd om de diagram door de staven meteen leesbaar te maken, maar ook de speelsheid die je verwacht van de Visdeurbel website.
 
