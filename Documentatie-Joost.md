@@ -15,7 +15,6 @@
 - Stats-balk met vier kaartjes: totaal events, landen, vis gespot, gesloten
 - Verticale paginalayout met secties onder elkaar
 - Per-land lijst als losse sectie naast de kaart
- 
 #### SVG-wereldbol (D3 + TopoJSON)
  
 - Orthografische projectie via `d3.geoOrthographic()` voor het echte boleffect
@@ -24,7 +23,6 @@
 - Graticule (breedte- en lengtegraadlijnen) als dunne achtergrondlijnen
 - TopoJSON-landkaart geladen van CDN en omgezet naar GeoJSON-features
 - Landvulling, hover-darkening en outline-stroke geïmplementeerd
- 
 #### Interactie
  
 - Muisdrag-rotatie: `mousedown` slaat beginhoek op, `mousemove` berekent delta × 0.3 gevoeligheid
@@ -34,7 +32,6 @@
 - Auto-rotatie pauzeert bij interactie, hervat na 4 seconden inactiviteit
 - Reset-knop herstelt schaal en rotatie naar beginpositie
 - Klikken op een land in de lijst laat de bol animeren naar dat land
- 
 #### Data laden & verwerken
  
 - `loadData()` haalt NDJSON op en parseert elke regel afzonderlijk
@@ -43,7 +40,6 @@
 - `normalizeOS()` en `normalizeBrowser()` mappen ruwe user-agent strings naar schone categorieën
 - `firstKnown()` helper slaat "unknown"/"Overig"/"onbekend" over bij topFish, topOS, topBrowser
 - Periodewissel laadt nieuwe data, dimpt de bol tijdens laden, en werkt alle views atomisch bij
- 
 #### Kaartmodi in de eerste versie
  
 | Modus | Wat het toont |
@@ -66,11 +62,9 @@
 - Typografie: Bricolage Grotesque (800, koppen/knoppen) + PT Sans (body)
 - Alle kleuren, spaties en radii via design tokens — geen hardgecodeerde waarden
 - De losse legenda onder de kaart en de recente-events feed zijn later verwijderd om de pagina rustiger te maken
- 
 ### Tijdsindeling
  
 | Onderdeel | Geschatte tijd |
-| --- | --- |
 | SVG-bol & D3 setup | ±2–3 uur |
 | Drag / zoom / touch interactie | ±1–2 uur |
 | Data pipeline & aggregatie | ±2–3 uur |
@@ -90,7 +84,6 @@
 - SVG `<defs>` met `radialGradient` en `feDropShadow` voor diepte en glans
 - `d3.scaleSqrt()` voor bubbles (perceptueel eerlijker dan lineair), `d3.scaleSequentialLog()` voor choropleth
 - `d3.arc()` voor taartdiagrammen direct in SVG
- 
 #### Globe-interactie & animatie
  
 - `requestAnimationFrame`-loop met delta-time voor vloeiende, frame-rate-onafhankelijke rotatie
@@ -98,7 +91,6 @@
 - Drag-sensitivity van 0.3 graden per pixel — hoger voelt chaotisch
 - `event.preventDefault()` nodig op `wheel` om pagina-scroll te blokkeren
 - Touch-events met `{ passive: true }` voor betere scroll-performance op mobiel
- 
 ---
  
 ## week 3 — React-migratie & uitbreidingen
@@ -113,13 +105,10 @@
 - `initialized` ref voorkomt dubbele initialisatie in React StrictMode
 - `useCallback` gebruikt voor `stopAutoRotate` en `runMode` om onnodige re-renders te voorkomen
 - Stale closure-probleem opgelost: alle D3-event handlers lezen uit `projRef.current` in plaats van de gesloten `proj` variabele uit de init-closure
- 
 #### Projectsplitsing in componenten
  
 - Monolithisch `Joost.jsx` opgesplitst in losse bestanden onder `src/components/world-map/`:
- 
 | Bestand | Verantwoordelijkheid |
-| --- | --- |
 | `index.jsx` → `Joost.jsx` (pages) | Datalaag: laden, periodewissel, state doorgeven |
 | `GlobeMap.jsx` | SVG-canvas, D3-initialisatie, drag/zoom/rotatie, modus- en projectietabs |
 | `mapModes.js` | Eén exportfunctie per kaartmodus + `MODE_RENDERERS` dispatcher |
@@ -135,17 +124,13 @@
 - Projectiewissel toegevoegd: 🌍 **Bol** (`d3.geoOrthographic`) ↔ 🗺️ **Kaart** (`d3.geoNaturalEarth1`)
 - Op de platte kaart: slepen = verschuiven (pan), scrollen = inzoomen naar cursorpositie
 - Auto-rotatie stopt bij overschakelen naar platte kaart en hervat bij terugkeer naar bol
- 
 #### Lay-out & CSS
  
 - `CountryList` verplaatst naar rechterkolom binnen het kaartpaneel
 - Globale reset in `joost.css` gescoord naar `.joost-page` zodat gedeelde nav niet wordt overschreven
 - Alle hardgecodeerde hex-waarden vervangen door officiële Visdeurbel design tokens
- 
 ### Tijdsindeling
  
-| Onderdeel | Geschatte tijd |
-| --- | --- |
 | React-migratie & useEffect/useRef structuur | ±2–3 uur |
 | Componenten opsplitsen & imports herschrijven | ±2 uur |
 | Platte kaart projectie & interactie | ±1–2 uur |
@@ -162,15 +147,13 @@
 - D3 en React kunnen naast elkaar bestaan als D3 de SVG-inhoud volledig beheert via `useRef` en React de omliggende UI — nooit beide tegelijk de DOM laten muteren
 - Stale closures zijn de meest voorkomende bug bij D3-in-React: altijd `ref.current` lezen in de handler zelf
 - `useCallback` met lege dependency array werkt niet als de callback interne state leest — gebruik een ref als spiegel van state
- 
 #### Geografische projecties & tiling
  
 - `d3.geoNaturalEarth1` heeft geen `clipAngle` en projecteert de hele wereld — ideaal voor platte weergave
 - Zoom naar cursorpunt: nieuwe translate = `cursorPx + (oldTranslate - cursorPx) * (newScale / oldScale)`
- 
 ---
  
-## week 4 — Toegankelijkheid, UX & visuele verfijning
+## week 4 — Toegankelijkheid, UX, visuele verfijning & opschoning
  
 ### Wat heb ik gedaan
  
@@ -179,7 +162,6 @@
 - Alle functies, hooks, effecten en JSX-blokken voorzien van single-line `//` commentaren
 - JSDoc-stijl vervangen door compacte inline opmerkingen zodat de code leesbaar blijft zonder te overladen
 - Commentaren beschrijven het *waarom*, niet alleen het *wat* — bijv. waarom `Edge` vóór `Chrome` gecontroleerd wordt in `normalizeBrowser()`
- 
 #### Toegankelijkheid (a11y) — CountryList
  
 - Alle landkaartjes voorzien van `tabIndex={0}` en `role="button"` zodat ze bereikbaar zijn via Tab
@@ -191,13 +173,11 @@
 - Escape-hint visueel verborgen via `.sr-only` klasse, maar leesbaar voor schermlezers
 - Tabvolgorde gecorrigeerd: knop vóór de rest-kaartjes in de DOM via flex `order`-eigenschap — Tab gaat top-3 → knop → rest
 - Rest-kaartjes krijgen `tabIndex={-1}` zolang de lijst gesloten is zodat Tab er niet doorheen loopt
- 
 #### Interactie: alleen op de bol
  
 - `isOnGlobe(px, py)` helper toegevoegd: controleert via `Math.hypot(px - cx, py - cy) <= r` of het punt binnen de bolcirkel valt
 - `clientToSVG(clientX, clientY)` helper converteert muiscoördinaten naar SVG-ruimte rekening houdend met schaling
 - `mousedown`, `touchstart` en `wheel` events bailten vroeg uit als de cursor buiten de bol is — pagina scrollt normaal over de achtergrond van het kaartpaneel
- 
 #### Globe-grootte & positie
  
 - Beginschaal verdubbeld: `INIT_R = R * 2` (290 px in plaats van 145 px) zodat de bol het paneel beter vult bij opstarten
@@ -205,7 +185,6 @@
 - Globe verschoven naar rechts via negatieve viewBox x-offset: `viewBox="${-W * 0.10} 0 ${W} ${H}"`
 - D3's `.attr('viewBox', ...)` verwijderd uit de init-code — JSX is nu de enige eigenaar van de viewBox zodat de bol niet meer terugspringt naar het midden bij elke mount
 - Reset-knop en projectiewissel gebruiken ook `INIT_R` als beginschaal
- 
 #### Visuele verbeteringen kaart
  
 - Modusknoppen verplaatst van rechtsonder naar gecentreerd onderaan het kaartpaneel
@@ -215,50 +194,11 @@
 - Top-3 landkaartjes gewrapped in `<div className="country-list-top3">` met `gap: var(--space-4)` voor meer witruimte tussen de kaartjes
 - Scrollbalk in de uitgevouwen landenlijst zichtbaarder gemaakt: 6 px breed, donkergroen met lichtgroene track via `scrollbar-color` (Firefox) en `::-webkit-scrollbar` (Chromium)
 - Harde afkapping van de landenlijst vervangen door een CSS `mask-image` gradient: boven 20 px fade-in, onder 40 px fade-out
- 
-### Tijdsindeling
- 
-| Onderdeel | Geschatte tijd |
-| --- | --- |
-| Commentaren schrijven voor alle bestanden | ±2 uur |
-| a11y: tabvolgorde, aria-labels, Escape-afhandeling | ±2–3 uur |
-| isOnGlobe & clientToSVG helpers | ±1 uur |
-| Globe-grootte, viewBox-offset & snap-fix | ±1–2 uur |
-| Knoppen centreren & vergroten | ±30 min |
-| Full-bleed kaartlayout in Joost.jsx | ±1 uur |
-| Scrollbalk zichtbaarder + fade mask | ±30 min |
-| Kaartjes gap & top-3 wrapper | ±30 min |
-| **Totaal geschat** | **±8–11 uur** |
- 
-### Wat heb ik geleerd
- 
-#### Toegankelijkheid & toetsenbordnavigatie
- 
-- Tab-volgorde volgt DOM-volgorde, niet visuele volgorde — `order` in flexbox verandert de visuele positie maar niet wanneer de browser een element tegenkomt bij Tab
-- `tabIndex={-1}` is de juiste manier om een element uit de tabvolgorde te halen zonder het visueel te verbergen — beter dan `display: none` als het element nog zichtbaar moet zijn
-- `aria-expanded` op een knop vertelt schermlezers niet alleen de huidige staat maar ook dat er een regio is die open of dicht kan gaan
-- `.sr-only` (positie absoluut, 1×1 px, overflow hidden, clip) is de standaard voor visueel verborgen maar toegankelijke tekst — `display: none` en `visibility: hidden` verbergen het ook voor schermlezers
- 
-#### SVG viewBox & D3
- 
-- De SVG `viewBox` bepaalt welk deel van de SVG-canvas zichtbaar is — een negatieve x-waarde verschuift het venster naar links waardoor de inhoud naar rechts lijkt te schuiven
-- D3 en React mogen niet allebei hetzelfde attribuut beheren — als D3 `viewBox` overschreef bij init zag je de bol elke keer terugspringen naar het midden
-- `Math.hypot(dx, dy) <= r` is de eenvoudigste manier om te controleren of een punt binnen een cirkel valt
-- Client-coördinaten naar SVG-coördinaten converteren vereist rekening houden met de schaalverhouding: `(clientX - rect.left) * (W / rect.width)`
- 
-#### CSS masking & scrollbars
- 
-- `mask-image: linear-gradient(...)` is een non-destructieve manier om inhoud te laten vervagen — het beïnvloedt de zichtbaarheid maar niet de lay-out of de scrollbaarheid
-- `scrollbar-width` en `scrollbar-color` zijn de Firefox-standaard; `::-webkit-scrollbar*` pseudo-elementen zijn voor Chromium — beide zijn nodig voor brede browserondersteuning
-- `color-mix(in srgb, var(--color-x) 15%, transparent)` geeft een doorzichtige variant van een design token zonder een aparte variabele te definiëren
- 
 ---
  
-## week 5 — Opschoning, bugfixes & code kwaliteit
+#### Opschoning, bugfixes & code kwaliteit
  
-### Wat heb ik gedaan
- 
-#### Platte kaart volledig verwijderd
+##### Platte kaart volledig verwijderd
  
 - De tweede `GlobeMap`-instantie met `defaultProjection="map"` verwijderd uit `Joost.jsx`
 - De bijbehorende "Kaart"-sectie met heading en subtitel verwijderd
@@ -271,8 +211,7 @@
 - Pan-branches uit drag, touch en wheel handlers verwijderd
 - `#map-bg` water-achtergrond rect verwijderd uit JSX
 - Alle `.map-area2`, `.section--map`, `.proj-btn`, `.proj-toggle` CSS-regels verwijderd
- 
-#### Dead code opgespoord en verwijderd
+##### Dead code opgespoord en verwijderd
  
 - `handleReset()` verwijderd uit `GlobeMap.jsx` — functie was gedefinieerd maar nooit aangeroepen, er bestaat geen reset-knop in de UI
 - `loading-overlay` div verwijderd uit `GlobeMap.jsx` — had de klasse `hidden` hardgecodeerd en werd nooit getoggled; loading state wordt afgehandeld in `Joost.jsx`
@@ -280,8 +219,7 @@
 - `getCountryFill()` verwijderd uit `utils.js` — geëxporteerde functie die nergens geïmporteerd of aangeroepen werd na het verwijderen van de oude kaartmodi
 - `export` keyword verwijderd van `normalizeOS()` en `normalizeBrowser()` in `utils.js` — alleen intern gebruikt door `aggregate()`, nergens anders geïmporteerd
 - `cy0` in de arcData-builder behouden — bleek toch gebruikt in de lift-berekening van de flow arcs
- 
-#### Ongebruikte CSS-klassen verwijderd uit `joost.css`
+##### Ongebruikte CSS-klassen verwijderd uit `joost.css`
  
 - `.event-feed`, `.event-item`, `.event-icon`, `.event-type`, `.event-meta`, `.event-detail` — van de verwijderde `EventFeed.jsx` component
 - `.legend-item`, `.legend-list`, `.legend-pill` en varianten — van de verwijderde externe `MapLegendSection.jsx`
@@ -289,49 +227,77 @@
 - `.proj-btn`, `.proj-toggle` — van de verwijderde projectiewissel
 - `.section-heading`, `.section-sub` — gebruikt in de verwijderde "Kaart"-sectiekoppen
 - `.loading-overlay`, `.loading-overlay.hidden` — van de nooit-getoggled overlay in `GlobeMap`
- 
-#### Volledige breedte kaart hersteld
+##### Volledige breedte kaart hersteld
  
 - `GlobeMap` en zijn laadplaatshouder verplaatst buiten `.page-content` in `Joost.jsx` — zelfde structurele fix als eerder, maar was per ongeluk teruggedraaid bij het kopiëren van de verkeerde bestandsversie
 - Periodeknoppenbalk en stats-balk blijven in `.page-content` zodat ze de normale maximale breedte respecteren
 - `.map-panel--loading` klasse opnieuw toegevoegd aan `joost.css` voor de laadtoestand buiten de container
- 
-#### Brace-mismatch bugfix in GlobeMap.jsx
+##### Brace-mismatch bugfix in GlobeMap.jsx
  
 - Na het verwijderen van de `if (defaultProjection === 'map') { ... } else { ... }` wrapper bleef er een los sluitend `}` achter dat de componentfunctie te vroeg afsloot
 - Hierdoor stond de `return` buiten de functie — Vite gaf de fout `'return' outside of function`
 - Opgelost door de losliggende `}` te verwijderen en de inspringing van de globe-init code te normaliseren
+#### Performance-optimalisaties flow-animatie
  
+- SVG `feGaussianBlur` filter verwijderd van de trail-paden — filter alleen behouden op het kleine particle-bolletje, wat de renderkosten per frame drastisch verlaagt
+- Arcpunten teruggebracht van 80 → 40 → 20 stappen — bij 20 stappen is de curve visueel identiek maar een kwart van het oorspronkelijke werk per frame
+- Per-frame D3-selector overhead geëlimineerd door DOM-node refs (`arcEls[]`) bij setup te cachen — geen `querySelectorAll` meer in de hot loop
+- Directe `setAttribute` calls vervangen D3 wrapper methodes in de rAF-loop
+- Path-string opbouw herschreven van `.filter().map()` (twee array-allocaties) naar een gewone `for`-lus
+- Utrecht-beacon `translate` nu elke frame bijgewerkt (was elke 3e frame) — hierdoor loopt de beacon synchroon mee met de globerotatie; alleen de puls-berekening wordt nog elke 3e frame gedaan
+#### Utrecht-beacon: Visdeurbel-logo
+ 
+- Roze stip en solid circle vervangen door de Visdeurbel SVG-logo (`/images/visdeurbel-logo.svg`) via een SVG `<image>` element
+- Logo 16×16 px, gecentreerd op het beacon-punt via `x=-8, y=-8` in de group-coördinaten
+- Logo 90° tegen de klok in gedraaid via `transform="rotate(-90, 0, 0)"`
+- Pulsring aangepast naar `r=10` om de kleinere logo-afmetingen te omkaderen
+- Utrecht-tekstlabel hersteld boven het beacon-punt
+#### Tooltip uitbreidingen
+ 
+- `withCities()` helper toegevoegd in `utils.js` die een `📍 Steden`-rij toevoegt aan elke tooltip-modus wanneer staddata beschikbaar is
+- Top-3 steden worden getoond in alle drie modi: Bezoeken+Lijnen, Vis soort en Tijdstip
+#### Visuele verfijning tabs & focus
+ 
+- Inactieve modusknoppen zichtbaarder gemaakt: volledige witte tekst, `opacity: 0.7`, duidelijkere border
+- Actieve tab gebruikt `--color-purple-bell` als achtergrond met `font-weight: 800` en een glowing `box-shadow` ring — meteen herkenbaar als geselecteerd
+- `:focus-visible` stijl toegevoegd aan landkaartjes in de CountryList — keyboard-focusring in paars-bell kleur met `translateY(-2px)` lift, zichtbaar bij Tab maar onzichtbaar bij muisklik
+#### Vis soort opgeschoond
+ 
+- `unknown` verwijderd uit `FISH_COLORS` in `constants.js`
+- Legenda en tooltip filteren nu via `UNKNOWN_VALS` zodat "unknown", "onbekend" en "Overig" nooit als vissoort verschijnen
 ### Tijdsindeling
  
-| Onderdeel | Geschatte tijd |
-| --- | --- |
-| Platte kaart volledig verwijderen | ±1–2 uur |
-| Dead code opsporen & verwijderen | ±1 uur |
-| Ongebruikte CSS opschonen | ±30 min |
-| Brace-mismatch debuggen & fixen | ±1 uur |
-| Volledige breedte kaart herstellen | ±30 min |
-| **Totaal geschat** | **±4–5 uur** |
+| Toegankelijkheid (a11y) | ±2–3 uur |
+| Globe-grootte, viewBox, visuele verfijning | ±1–2 uur |
+| Performance flow-animatie | ±2 uur |
+| Utrecht-beacon vervangen door logo | ±1 uur |
+| Tooltip steden + vis opschoning | ±30 min |
+| Tab/focus zichtbaarheid | ±30 min |
+| Dead code & CSS opschoning | ±1–2 uur |
+| Bugfixes (brace, witruimte, snap) | ±2 uur |
+| **Totaal geschat** | **±10–13 uur** |
  
 ### Wat heb ik geleerd
  
-#### Code opschoning
+#### Toegankelijkheid & toetsenbordnavigatie
  
-- Dode code is gevaarlijker dan het lijkt — een `handleReset()` die nergens aangeroepen wordt kost geen runtime, maar verwarrt toekomstige lezers en maskeert dat de functionaliteit ontbreekt
-- `export` alleen toevoegen als iets daadwerkelijk van buiten het bestand gebruikt wordt — interne helpers onnodig exporteren vergroot het publieke oppervlak van een module zonder voordeel
-- CSS-klassen die niet meer in de JSX voorkomen zijn stille dode code — ze voegen geen overhead toe maar vertroebelen het stylesheet en kunnen verwarring geven over wat de kaart nog ondersteunt
+- Tab-volgorde volgt DOM-volgorde, niet visuele volgorde — `order` in flexbox verandert de visuele positie maar niet wanneer de browser een element tegenkomt bij Tab
+- `tabIndex={-1}` is de juiste manier om een element uit de tabvolgorde te halen zonder het visueel te verbergen
+- `:focus-visible` toont de focusring alleen bij toetsenbordnavigatie, niet bij muisklik — betere UX zonder de muisgebruiker te storen
+- `.sr-only` (positie absoluut, 1×1 px, overflow hidden, clip) is de standaard voor visueel verborgen maar toegankelijke tekst
+#### SVG-performance
  
-#### Structurele HTML vs CSS-trucs
+- SVG `feGaussianBlur` filters op grote paden zijn de duurste SVG-operatie — één filter op een klein punt kost een fractie van een filter op een lang pad
+- DOM-node refs cachen bij setup (`el.node()`) en `setAttribute` direct aanroepen is significant sneller dan D3 selectors in een 60fps loop
+- Minder arcpunten (20 i.p.v. 80) is visueel niet merkbaar op bolschaal maar spaart aanzienlijk CPU per frame
+#### SVG viewBox & D3
  
-- Een component buiten een beperkende container plaatsen is robuuster dan negatieve marges of `100vw` hacks — als de container-CSS verandert, breekt de hack; als de structuur klopt, werkt de lay-out altijd
-- De reden dat de witruimte terugkwam: bij het doorgeven van de verkeerde versie van `Joost.jsx` was de map-sectie weer binnengeslopen in `.page-content` — structuur in JSX is eenvoudiger te controleren dan CSS-overrides
+- De SVG `viewBox` bepaalt welk deel van het canvas zichtbaar is — negatieve x-waarde verschuift het venster waardoor de inhoud naar rechts lijkt te schuiven
+- D3 en React mogen niet allebei hetzelfde attribuut beheren — als D3 `viewBox` overschreef bij init sprong de bol terug naar het midden bij elke mount
+#### CSS masking & scrollbars
  
-#### Brace-mismatch debuggen
- 
-- Babel/Vite rapporteert `'return' outside of function` wanneer een sluitend `}` een componentfunctie te vroeg sluit — de fout wijst naar de `return`, maar de oorzaak zit elders
-- Tellen van `{` en `}` via een script (diepte-teller) is betrouwbaarder dan handmatig zoeken bij complexe refactoring
-- Bij het verwijderen van `if/else` blokken: altijd controleren of zowel de openende `{` als de sluitende `}` verwijderd zijn
- 
+- `mask-image: linear-gradient(...)` is een non-destructieve manier om inhoud te laten vervagen zonder layout of scrollbaarheid te beïnvloeden
+- `scrollbar-width` en `scrollbar-color` zijn de Firefox-standaard; `::-webkit-scrollbar*` voor Chromium — beide nodig voor brede browserondersteuning
 ## Problemen & Oplossingen
  
 | Probleem | Oorzaak | Oplossing |
@@ -352,3 +318,8 @@
 | Witruimte links/rechts van kaart teruggekeerd | Verkeerde versie van `Joost.jsx` ingeplakt met map in `.page-content` | `GlobeMap` structureel buiten `.page-content` geplaatst |
 | `getCountryFill` nooit aangeroepen | Overgebleven na verwijderen oude kaartmodi | Functie volledig verwijderd uit `utils.js` |
 | `loading-overlay` nooit zichtbaar | Klasse `hidden` hardgecodeerd, niets togglede het | Div verwijderd; loading afgehandeld in `Joost.jsx` |
+| SVG-filter lag op flow-arcs | `feGaussianBlur` op elke trail-path elke frame | Filter verwijderd van paden, alleen behouden op particle-bolletje |
+| Utrecht-beacon loopt achter bij roteren | Beacon-positie alleen elke 3e frame bijgewerkt | `translate` elke frame bijwerken, alleen puls op elke 3e frame |
+| "unknown" verscheen in vis-legenda | `unknown` stond in `FISH_COLORS` en werd niet gefilterd | Verwijderd uit `FISH_COLORS`, gefilterd via `UNKNOWN_VALS` in legenda en tooltip |
+| Utrecht-beacon loopt achter bij roteren | Beacon-positie alleen elke 3e frame bijgewerkt | `translate` elke frame bijwerken, puls op elke 3e frame |
+| "unknown" verscheen in vis-legenda | `unknown` stond in `FISH_COLORS`, niet gefilterd | Verwijderd uit `FISH_COLORS`, gefilterd via `UNKNOWN_VALS` |
