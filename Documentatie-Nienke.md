@@ -81,6 +81,15 @@ Daarna heb ik geëxperimenteerd met scroll-driven animations, waarbij de staafdi
 
 <img width="450" alt="scroll-based-table" src="https://github.com/user-attachments/assets/960db4da-00d2-41aa-bbf3-7038a087e120" />
 
+Feedback studio MOAN:
+- Het is lijkt meer welke is het snelst
+- Animatie iets minder subtiel maken
+- Bij de vorige meer een water gevoel
+- Mogelijk kwart draaien
+- Hoe wil je dit tonen? Is nog een slag te maken in design
+- Je kan niet in 1 klap de braas zien
+- Misschien iets met de tijd doen dus zon ondergaan op gaan
+- Meer leesbaar, cool laten zien moet nu de focus op liggen
 
 ---
 
@@ -90,6 +99,7 @@ gedaan:
 - timetable omgegooid/opnieuw begonnen
 - mail naar Paul gestuurd voor feedback halverwege de week.
 - components omgezet naar de index pagina voor een one pager.
+- mail feedback toegepast
 
 feedback paul:
 Een paar suggesties die misschien nog interessant zijn om te verkennen:
