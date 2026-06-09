@@ -101,7 +101,7 @@ gedaan:
 - components omgezet naar de index pagina voor een one pager.
 - mail feedback toegepast
 
-feedback paul:
+Feedback Paul per mail:
 Een paar suggesties die misschien nog interessant zijn om te verkennen:
 
 - Is het misschien leuk om de vissen horizontaal voorbij te laten zwemmen, in plaats van dat ze nu uit het water lijken te springen?
