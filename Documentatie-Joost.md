@@ -254,6 +254,84 @@ Project Documentatie
  
 ---
  
+### week 5 — Opschoning, bugfixes & code kwaliteit
+ 
+#### Wat heb ik gedaan
+ 
+##### Platte kaart volledig verwijderd
+ 
+- De tweede `GlobeMap`-instantie met `defaultProjection="map"` verwijderd uit `Joost.jsx`
+- De bijbehorende "Kaart"-sectie met heading en subtitel verwijderd
+- `flatMapRef` uit `Joost.jsx` verwijderd
+- `switchProjType()` functie volledig verwijderd uit `GlobeMap.jsx`
+- `defaultProjection` en `containerClass` props verwijderd — altijd globe, altijd `map-panel`
+- `panStartRef`, `projType` state en `projTypeRef` verwijderd
+- `getFlatMinScale()` en `clampFlatProjection()` functies verwijderd
+- Flat-map init branch (`if defaultProjection === 'map'`) verwijderd uit de init `useEffect`
+- Pan-branches uit drag, touch en wheel handlers verwijderd
+- `#map-bg` water-achtergrond rect verwijderd uit JSX
+- Alle `.map-area2`, `.section--map`, `.proj-btn`, `.proj-toggle` CSS-regels verwijderd
+ 
+##### Dead code opgespoord en verwijderd
+ 
+- `handleReset()` verwijderd uit `GlobeMap.jsx` — functie was gedefinieerd maar nooit aangeroepen, er bestaat geen reset-knop in de UI
+- `loading-overlay` div verwijderd uit `GlobeMap.jsx` — had de klasse `hidden` hardgecodeerd en werd nooit getoggled; loading state wordt afgehandeld in `Joost.jsx`
+- `containerClass` variabele verwijderd en direct inlined als `'map-panel'` — was een prop die na de flat-map-verwijdering nooit meer gevarieerd werd
+- `getCountryFill()` verwijderd uit `utils.js` — geëxporteerde functie die nergens geïmporteerd of aangeroepen werd na het verwijderen van de oude kaartmodi
+- `export` keyword verwijderd van `normalizeOS()` en `normalizeBrowser()` in `utils.js` — alleen intern gebruikt door `aggregate()`, nergens anders geïmporteerd
+- `cy0` in de arcData-builder behouden — bleek toch gebruikt in de lift-berekening van de flow arcs
+ 
+##### Ongebruikte CSS-klassen verwijderd uit `joost.css`
+ 
+- `.event-feed`, `.event-item`, `.event-icon`, `.event-type`, `.event-meta`, `.event-detail` — van de verwijderde `EventFeed.jsx` component
+- `.legend-item`, `.legend-list`, `.legend-pill` en varianten — van de verwijderde externe `MapLegendSection.jsx`
+- `.map-tab--reset`, `.map-tabs-divider` — van de reset-knop en tabbenscheider die niet meer in de UI bestaan
+- `.proj-btn`, `.proj-toggle` — van de verwijderde projectiewissel
+- `.section-heading`, `.section-sub` — gebruikt in de verwijderde "Kaart"-sectiekoppen
+- `.loading-overlay`, `.loading-overlay.hidden` — van de nooit-getoggled overlay in `GlobeMap`
+ 
+##### Volledige breedte kaart hersteld
+ 
+- `GlobeMap` en zijn laadplaatshouder verplaatst buiten `.page-content` in `Joost.jsx` — zelfde structurele fix als eerder, maar was per ongeluk teruggedraaid bij het kopiëren van de verkeerde bestandsversie
+- Periodeknoppenbalk en stats-balk blijven in `.page-content` zodat ze de normale maximale breedte respecteren
+- `.map-panel--loading` klasse opnieuw toegevoegd aan `joost.css` voor de laadtoestand buiten de container
+ 
+##### Brace-mismatch bugfix in GlobeMap.jsx
+ 
+- Na het verwijderen van de `if (defaultProjection === 'map') { ... } else { ... }` wrapper bleef er een los sluitend `}` achter dat de componentfunctie te vroeg afsloot
+- Hierdoor stond de `return` buiten de functie — Vite gaf de fout `'return' outside of function`
+- Opgelost door de losliggende `}` te verwijderen en de inspringing van de globe-init code te normaliseren
+ 
+#### Tijdsindeling
+ 
+| Onderdeel | Geschatte tijd |
+| --- | --- |
+| Platte kaart volledig verwijderen | ±1–2 uur |
+| Dead code opsporen & verwijderen | ±1 uur |
+| Ongebruikte CSS opschonen | ±30 min |
+| Brace-mismatch debuggen & fixen | ±1 uur |
+| Volledige breedte kaart herstellen | ±30 min |
+| **Totaal geschat** | **±4–5 uur** |
+ 
+#### Wat heb ik geleerd
+ 
+##### Code opschoning
+ 
+- Dode code is gevaarlijker dan het lijkt — een `handleReset()` die nergens aangeroepen wordt kost geen runtime, maar verwarrt toekomstige lezers en maskeert dat de functionaliteit ontbreekt
+- `export` alleen toevoegen als iets daadwerkelijk van buiten het bestand gebruikt wordt — interne helpers onnodig exporteren vergroot het publieke oppervlak van een module zonder voordeel
+- CSS-klassen die niet meer in de JSX voorkomen zijn stille dode code — ze voegen geen overhead toe maar vertroebelen het stylesheet en kunnen verwarring geven over wat de kaart nog ondersteunt
+ 
+##### Structurele HTML vs CSS-trucs
+ 
+- Een component buiten een beperkende container plaatsen is robuuster dan negatieve marges of `100vw` hacks — als de container-CSS verandert, breekt de hack; als de structuur klopt, werkt de lay-out altijd
+- De reden dat de witruimte terugkwam: bij het doorgeven van de verkeerde versie van `Joost.jsx` was de map-sectie weer binnengeslopen in `.page-content` — structuur in JSX is eenvoudiger te controleren dan CSS-overrides
+ 
+##### Brace-mismatch debuggen
+ 
+- Babel/Vite rapporteert `'return' outside of function` wanneer een sluitend `}` een componentfunctie te vroeg sluit — de fout wijst naar de `return`, maar de oorzaak zit elders
+- Tellen van `{` en `}` via een script (diepte-teller) is betrouwbaarder dan handmatig zoeken bij complexe refactoring
+- Bij het verwijderen van `if/else` blokken: altijd controleren of zowel de openende `{` als de sluitende `}` verwijderd zijn
+ 
 ## Problemen & Oplossingen
  
 | Probleem | Oorzaak | Oplossing |
@@ -270,3 +348,7 @@ Project Documentatie
 | Globe springt terug naar midden bij elke mount | D3 overschreef `viewBox` attribuut in init | D3's `.attr('viewBox', ...)` verwijderd — JSX beheert viewBox |
 | Knop was 128e in tabvolgorde | Rest-kaartjes hadden `tabIndex={0}` ook als gesloten | `tabIndex={-1}` op rest-kaartjes als `expanded === false` |
 | Top-3 gap CSS-selector miste | Kaartjes waren directe fragment-kinderen, geen wrapper | Top-3 gewrapped in `<div className="country-list-top3">` |
+| Platte kaart verwijderd, brace bleef achter | `else {` verwijderd maar `}` niet | Diepte-teller script geschreven om de exacte regellocatie te vinden |
+| Witruimte links/rechts van kaart teruggekeerd | Verkeerde versie van `Joost.jsx` ingeplakt met map in `.page-content` | `GlobeMap` structureel buiten `.page-content` geplaatst |
+| `getCountryFill` nooit aangeroepen | Overgebleven na verwijderen oude kaartmodi | Functie volledig verwijderd uit `utils.js` |
+| `loading-overlay` nooit zichtbaar | Klasse `hidden` hardgecodeerd, niets togglede het | Div verwijderd; loading afgehandeld in `Joost.jsx` |
