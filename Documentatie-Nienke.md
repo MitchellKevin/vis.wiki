@@ -85,7 +85,20 @@ Daarna heb ik geëxperimenteerd met scroll-driven animations, waarbij de staafdi
 ---
 
 # Week 4
+
+gedaan: 
+- timetable omgegooid/opnieuw begonnen
+- mail naar Paul gestuurd voor feedback halverwege de week.
+- components omgezet naar de index pagina voor een one pager.
+
+feedback paul:
+Een paar suggesties die misschien nog interessant zijn om te verkennen:
+
+- Is het misschien leuk om de vissen horizontaal voorbij te laten zwemmen, in plaats van dat ze nu uit het water lijken te springen?
+- Misschien leuk om de vissen qua grootte iets meer te laten aansluiten op de werkelijkheid (uiteraard wel op schaal binnen de visualisatie).
+- Wellicht kun je het tekstblokje een vaste achtergrond geven in plaats van transparant maken. Dat komt de leesbaarheid denk ik ten goede. Ik zou de tekst dan ook links uitlijnen.
+- Misschien kun je de nieuwe blauwtint vervangen door een kleur uit de huisstijl, bijvoorbeeld het blauwgroen (#1EACB0).
+
+
 To do:
 - Alles vanaf een datapunt ophalen in een keer.
-- Popover ipv div/span bij hover.
-- yuh
