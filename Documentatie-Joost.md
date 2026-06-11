@@ -271,18 +271,66 @@
 - Highlight (midden): `--color-teal` (`#1eacb0`) — lichte spot op het wateroppervlak
 - Diep water (rand): `#0a6b6e` — verduisterde variant van `--color-teal` voor dieptegevoel
 - Vervangt de generieke blauwe CDN-kleuren (`#C2E4F5` / `#6BAED6`) die niet in de huisstijl pasten
+#### Globe startpositie aangepast
+ 
+- Globe start nu geroteerd op `[-5, -52, 0]` zodat Europa/Nederland front-and-centre staat bij het laden in plaats van de Atlantische Oceaan
+- `INIT_R` vergroot naar `R * 2.4` zodat de bol het paneel nog beter vult bij opstarten
+#### Oceaan-kleur aangepast naar huisstijl
+ 
+- Oceaan-gradiënt vervangen door Visdeurbel design tokens
+- Highlight (midden): `--color-teal` (`#1eacb0`) — lichte spot op het wateroppervlak
+- Diep water (rand): `#0a6b6e` — verduisterde variant van `--color-teal` voor dieptegevoel
+- Vervangt de generieke blauwe CDN-kleuren (`#C2E4F5` / `#6BAED6`) die niet in de huisstijl pasten
+#### Kaartpaneel zonder kader
+ 
+- `border` en `border-radius` verwijderd van `.map-panel` in `joost.css` — de bol heeft geen kaartrand meer
+- Geeft de globe een rustiger, vollediger uiterlijk dat de hele sectie vult
+#### Utrecht-beacon: inlined Visdeurbel-logo
+ 
+- `<image href>` vervangen door volledig ingelijnde SVG-paden direct in D3 — geen netwerkaanroep nodig, laadt onmiddellijk
+- Transform-keten op de logo-groep: `rotate(-90)` (90° tegen de klok), `scale(0.036)` (554px SVG → ~20px), `translate(-277, -241)` (centreert het logo op het beacon-punt)
+- Alle originele SVG-kleuren behouden: goud (`#F0AF00`), donkergroen (`#01463C`), paars (`#A172FF`)
+- Pulsring vergroot naar `r=18` om het logo beter te omkaderen
+#### Animatie-performance verbeterd
+ 
+- Arc-stappen teruggebracht van 80 → 40 → 20 → 12 — 85% minder punten per lijn ten opzichte van het origineel
+- Bij 12 stappen zijn de curves op bolschaal visueel identiek maar is de reken- en renderkosten per frame een fractie van het origineel
+- Uniforme snelheid voor alle deeltjes: `speed: 0.0006` — alle lijnen bewegen gelijk, geen snelheidsverschil op basis van bezoekersaantallen
+- SVG glow-filter verwijderd van trail-paden, alleen behouden op het kleine particle-bolletje
+- Per-frame D3-selector overhead geëlimineerd door DOM-node refs te cachen bij setup
+- Directe `setAttribute` calls vervangen D3 wrapper methodes in de rAF-loop
+- Utrecht-beacon `translate` elke frame bijgewerkt zodat het synchroon met de globerotatie meebeweegt
+#### Tooltip: top-3 steden
+ 
+- `withCities()` helper toegevoegd die een `📍 Steden`-rij toevoegt aan elke tooltipmod us wanneer stadsdata beschikbaar is
+- Getoond in alle drie modi: Bezoeken+Lijnen, Vis soort en Tijdstip
+#### Vis soort opgeschoond
+ 
+- `unknown` verwijderd uit `FISH_COLORS` in `constants.js`
+- Tooltip-rijen en legenda filteren via `UNKNOWN_VALS` — "unknown", "onbekend" en "Overig" verschijnen nooit als vissoort
+#### Tab- en focus-zichtbaarheid
+ 
+- Inactieve modusknoppen: volledige witte tekst, `opacity: 0.7`, duidelijkere border
+- Actieve tab: `--color-purple-bell` achtergrond, `font-weight: 800`, glowing `box-shadow` ring
+- `:focus-visible` stijl op landkaartjes: paarse focusring met `translateY(-2px)` lift bij Tab, onzichtbaar bij muisklik
+#### Laadstatus gecentreerd
+ 
+- Laadplaceholder gebruikt nu `.map-panel--loading` klasse in plaats van inline stijlen
+- `.map-panel--loading` heeft `height: 95vh` en `display: flex` met `align-items: center` — spinner staat altijd verticaal gecentreerd, ook buiten `.page-content`
 ### Tijdsindeling
  
 | Toegankelijkheid (a11y) | ±2–3 uur |
-| Globe-grootte, viewBox, visuele verfijning | ±1–2 uur |
-| Performance flow-animatie | ±2 uur |
-| Utrecht-beacon vervangen door logo | ±1 uur |
-| Tooltip steden + vis opschoning | ±30 min |
+| Globe startpositie & zoom | ±30 min |
 | Oceaan-kleur huisstijl | ±15 min |
+| Kaartpaneel zonder kader | ±15 min |
+| Utrecht-beacon: inlined SVG-logo | ±1 uur |
+| Animatie-performance (arc-stappen, filters, caching) | ±2 uur |
+| Tooltip steden + vis opschoning | ±30 min |
 | Tab/focus zichtbaarheid | ±30 min |
+| Laadstatus gecentreerd | ±15 min |
 | Dead code & CSS opschoning | ±1–2 uur |
 | Bugfixes (brace, witruimte, snap) | ±2 uur |
-| **Totaal geschat** | **±10–13 uur** |
+| **Totaal geschat** | **±11–14 uur** |
  
 ### Wat heb ik geleerd
  
@@ -332,3 +380,5 @@
 | "unknown" verscheen in vis-legenda | `unknown` stond in `FISH_COLORS`, niet gefilterd | Verwijderd uit `FISH_COLORS`, gefilterd via `UNKNOWN_VALS` |
 | `handleReset` steeds teruggekeerd | Elke keer dat het geüploade bestand als basis werd gekopieerd kwam de oude code mee | Functie structureel verwijderd en gecontroleerd na elke bestandskopie |
 | `handleReset` steeds teruggekeerd | Geüpload bestand als basis gekopieerd bracht oude code mee | Functie na elke kopie verwijderd en gecontroleerd |
+| Laadspinner niet gecentreerd | Map buiten `.page-content` geplaatst maar loading-div had nog inline `minHeight: 380` | `.map-panel--loading` klasse met `height: 95vh` en flex-centering |
+| Animatie te traag bij veel arcs | 80 punten per arc × aantal landen = zware rAF-loop | Stappen teruggebracht naar 12, glow-filter van paden verwijderd, DOM-refs gecached |
