@@ -265,6 +265,12 @@
  
 - `unknown` verwijderd uit `FISH_COLORS` in `constants.js`
 - Legenda en tooltip filteren nu via `UNKNOWN_VALS` zodat "unknown", "onbekend" en "Overig" nooit als vissoort verschijnen
+#### Oceaan-kleur aangepast naar huisstijl
+ 
+- Oceaan-gradiënt in de globe vervangen door Visdeurbel design tokens
+- Highlight (midden): `--color-teal` (`#1eacb0`) — lichte spot op het wateroppervlak
+- Diep water (rand): `#0a6b6e` — verduisterde variant van `--color-teal` voor dieptegevoel
+- Vervangt de generieke blauwe CDN-kleuren (`#C2E4F5` / `#6BAED6`) die niet in de huisstijl pasten
 ### Tijdsindeling
  
 | Toegankelijkheid (a11y) | ±2–3 uur |
@@ -272,6 +278,7 @@
 | Performance flow-animatie | ±2 uur |
 | Utrecht-beacon vervangen door logo | ±1 uur |
 | Tooltip steden + vis opschoning | ±30 min |
+| Oceaan-kleur huisstijl | ±15 min |
 | Tab/focus zichtbaarheid | ±30 min |
 | Dead code & CSS opschoning | ±1–2 uur |
 | Bugfixes (brace, witruimte, snap) | ±2 uur |
@@ -323,3 +330,5 @@
 | "unknown" verscheen in vis-legenda | `unknown` stond in `FISH_COLORS` en werd niet gefilterd | Verwijderd uit `FISH_COLORS`, gefilterd via `UNKNOWN_VALS` in legenda en tooltip |
 | Utrecht-beacon loopt achter bij roteren | Beacon-positie alleen elke 3e frame bijgewerkt | `translate` elke frame bijwerken, puls op elke 3e frame |
 | "unknown" verscheen in vis-legenda | `unknown` stond in `FISH_COLORS`, niet gefilterd | Verwijderd uit `FISH_COLORS`, gefilterd via `UNKNOWN_VALS` |
+| `handleReset` steeds teruggekeerd | Elke keer dat het geüploade bestand als basis werd gekopieerd kwam de oude code mee | Functie structureel verwijderd en gecontroleerd na elke bestandskopie |
+| `handleReset` steeds teruggekeerd | Geüpload bestand als basis gekopieerd bracht oude code mee | Functie na elke kopie verwijderd en gecontroleerd |
