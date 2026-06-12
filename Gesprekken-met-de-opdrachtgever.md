@@ -248,7 +248,7 @@ Alles staat in het midden, kijk ook naar de whitespace eromheen. Geen tekst cent
 
 ---
 
-## Extra feedback
+# Gesprek 4
 De opdrachtgever vond dat we al erg ver waren in het proces en was erg enthousiast. Maar vond dat we nog wat meer in de huisstijl van de Visdeurbel konden werken. Dat is met kleuren en fonts, maar ook op het gebied van aandacht vasthouden met animaties en simpele weergaves van de data.
 
 
@@ -287,3 +287,42 @@ Nienke:
 * Je kan niet in 1 klap de braas zien
 * Misschien iets met de tijd doen dus zon ondergaan op gaan
 * Meer leesbaar, cool laten zien moet nu de focus op liggen
+
+--
+
+# Gesprek 5
+
+## Feedback Joost
+
+De gebruikte componenten zijn sterk en passen goed binnen het concept. Wel zou de plaatsing van verschillende onderdelen heroverwogen kunnen worden. Met name de legenda en filters zouden beter werken wanneer deze rechtsboven in beeld staan, zodat de belangrijkste content meer ruimte krijgt.
+
+---
+
+## Feedback Mitchel
+
+De componenten functioneren goed, maar de hiërarchie binnen de interface kan duidelijker. Door elementen anders te positioneren ontstaat er meer overzicht. Daarnaast is er momenteel veel ongebruikte ruimte aan de zijkanten, waardoor de inhoud compacter en prominenter gepresenteerd kan worden.
+
+---
+
+## Feedback Julius
+
+De visualisaties vereisen momenteel te veel scrollen. De voorkeur is dat gebruikers in één oogopslag kunnen zien wat de visualisatie toont en wat de betekenis ervan is. Belangrijke informatie moet daarom direct zichtbaar zijn zonder veel interactie of navigatie.
+
+Verder:
+
+- Tekst is op sommige plekken te klein en mag groter voor betere leesbaarheid.
+- Visualisaties mogen eerder in beeld verschijnen.
+- De focus moet duidelijker liggen op de klok en de zonnebloem.
+- Zorg dat de interface prettig leesbaar blijft.
+- Contact opnemen voor vragen kan altijd via e-mail.
+
+---
+
+## Feedback Nienke
+
+Bij de visvisualisatie vallen een aantal zaken op:
+
+- De vis lijkt achteruit te zwemmen.
+- De vissen zijn erg klein en mogen groter weergegeven worden.
+- Het schaalconcept wordt als leuk en passend ervaren.
+- De omgeving oogt momenteel meer als een zee dan als een gracht, terwijl een grachtsfeer beter aansluit bij het onderwerp.
