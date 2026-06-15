@@ -143,16 +143,16 @@ https://github.com/user-attachments/assets/78b6e0e4-0cd9-4e47-8c07-bfca683d4a71
 
 ---
 
-# Leerdoelen
+# Reflectie op de Leerdoelen
 Aan het begin van dit project heb ik leerdoelen voor mezelf opgesteld waar ik tijdens dit project aan ga werken:
 
 ## Innovatieve manieren in navigatie vinden
-Een navigatiebalk bovenin de header is de standaard conventie, maar ik wil de grens opzoeken tussen deze conventie en originaliteit om tot een uniek ontwerp te komen.
+Ons eindproject is natuurlijk een one-pager, dus een navigatiebalk was sowieso niet nodig in ons geval. Wel heb ik ervoor gezorgd dat de gebruiker gemakkelijk kan 'navigeren' door de data. Dit is ook gemaakt voor screenreader gebruikers, die kunnen makkelijk door de data heen met dezelfde controls als die ze gebruiken voor een standaard table tag. De vloeiende scroll-animations dragen bij aan het fijne gevoel bij het scrollen.
 
 ## Meer variëren in mijn ontwerpfase
-Normaal gesproken heb ik snel één idee in mijn hoofd dat ik meteen wil uitwerken, wat me soms beperkt. Ik wil mezelf dwingen om breder te denken en verschillende richtingen te onderzoeken voordat ik een definitieve keuze maak.
+Ik heb in de ontwerpfase veel tekeningen gemaakt die verschillende data laat zien. Ik en mijn team hebben op basis van deze tekeningen onze eerste prototypes gemaakt. Ook ben ik blijven variëren tijdens het proces. Ik heb veel uitgeprobeerd met kleur, vorm, content en tone-of-voice. Ik heb gebruik gemaakt van de cursus ontwerpproces van Vasilis (21-05-26), waar hij vertelde dat je eigenlijk nooit stopt met variëren, en dat je het beste keuzes kan maken, als je deze eerst echt probeert. Zo kom je ook weer op nieuwe ideeën tijdens het coderen.
 
 ## Loslaten in groepsverband
-Ik vind het vaak lastig om taken uit handen te geven, wat zorgt voor veel stress en druk. Ik hoop dat bewuster leren loslaten tijdens het samenwerken me helpt om buiten werktijd meer te ontspannen.
+Tijdens het werken in deze groep, heb ik een hele andere kant van samenwerken gezien dan dat ik gewend ben. Wij werken alle vier graag aan onze eigen delen van het onderwerp en hadden vertrouwen in elkaars skills. Daardoor kon ik beter me met mijn eigen code bezig houden. Halverwege het project hadden we een kleine discussie over samenwerken gehad, omdat we toch een beetje kwijt waren waar de anderen mee bezig waren. We hadden ook feedback gekregen van de opdrachtgever dat het meer op vier individuele projecten leek. We hebben uiteindelijk afgesproken om vaker met elkaar te communiceren waar we mee bezig waren. We hebben daarna dan ook elke dag een start gesprek met elkaar gevoerd. Hierna ging het teamwork een stuk beter, en ben ik erg blij met mijn team.
 
 
