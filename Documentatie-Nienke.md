@@ -95,11 +95,11 @@ Feedback studio MOAN:
 
 # Week 4
 
-gedaan: 
-- timetable omgegooid/opnieuw begonnen
-- mail naar Paul gestuurd voor feedback halverwege de week.
-- components omgezet naar de index pagina voor een one pager.
-- mail feedback toegepast
+Ik ben eigenlijk deze week opnieuw begonnen. natuurlijk wel met de kennis van afgelopen weken. maar ik merkte dat de opdrachtgever niet helemaal tevreden was over mijn visualisaties tot nu toe, dus vandaar dat ik met een verse start mijn opgedane kennis toe kon passen. zo snapte ik mijn code ook beter, omdat alle gegenereerde code niet meer nodig was. Ik had aan het einde van de week CSS day, dus heb Paul een mail gestuurd voor tussentijdse feedback.
+
+<br><br>
+
+https://github.com/user-attachments/assets/fb581411-c41c-427a-a5de-d0882fda7cdb
 
 Feedback Paul per mail:
 Een paar suggesties die misschien nog interessant zijn om te verkennen:
@@ -109,6 +109,9 @@ Een paar suggesties die misschien nog interessant zijn om te verkennen:
 - Wellicht kun je het tekstblokje een vaste achtergrond geven in plaats van transparant maken. Dat komt de leesbaarheid denk ik ten goede. Ik zou de tekst dan ook links uitlijnen.
 - Misschien kun je de nieuwe blauwtint vervangen door een kleur uit de huisstijl, bijvoorbeeld het blauwgroen (#1EACB0).
 
+gedaan: 
+- timetable omgegooid/opnieuw begonnen
+- mail naar Paul gestuurd voor feedback halverwege de week.
+- components omgezet naar de index pagina voor een one pager.
+- mail feedback toegepast
 
-To do:
-- Alles vanaf een datapunt ophalen in een keer.
