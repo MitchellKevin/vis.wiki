@@ -1,3 +1,18 @@
+# Leerdoelen
+Aan het begin van dit project heb ik leerdoelen voor mezelf opgesteld waar ik tijdens dit project aan ga werken:
+
+## Innovatieve manieren in navigatie vinden
+Een navigatiebalk bovenin de header is de standaard conventie, maar ik wil de grens opzoeken tussen deze conventie en originaliteit om tot een uniek ontwerp te komen.
+
+## Meer variëren in mijn ontwerpfase
+Normaal gesproken heb ik snel één idee in mijn hoofd dat ik meteen wil uitwerken, wat me soms beperkt. Ik wil mezelf dwingen om breder te denken en verschillende richtingen te onderzoeken voordat ik een definitieve keuze maak.
+
+## Loslaten in groepsverband
+Ik vind het vaak lastig om taken uit handen te geven, wat zorgt voor veel stress en druk. Ik hoop dat bewuster leren loslaten tijdens het samenwerken me helpt om buiten werktijd meer te ontspannen.
+
+
+---
+
 # 18-05-26
 Vandaag hoorden we onze opdracht en groepen. En hebben een aantal vragen opgezet voor de opdrachtgever. Voor de eerste week is de opdrachtgever Cyd Stumpel. Ze heeft ons de details van de opdracht uitgelegd en wij hebben onze vragen kunnen stellen en de antwoorden genoteerd. Verder heeft ze laten zien hoe de data van de visdeurbel gebruikt kan worden op de site en zelf wat voorbeelden laten zien van wat we zouden kunnen doen met de opdracht. De opdrachtgevers in Utrecht, Studio Moan, zijn deze week nog niet beschikbaar, ze zullen ons volgende week dinsdag een mail sturen over ons eerste contact moment.
 
@@ -91,6 +106,7 @@ Feedback studio MOAN:
 - Misschien iets met de tijd doen dus zon ondergaan op gaan
 - Meer leesbaar, cool laten zien moet nu de focus op liggen
 
+
 ---
 
 # Week 4
@@ -110,6 +126,8 @@ Een paar suggesties die misschien nog interessant zijn om te verkennen:
 Deze feedback heb ik meteen toegepast. Verder heb ik mijn components al verplaatst naar de homepage.
 
 
+---
+
 # Week 5
 Deze week hebben we de laatste feedback verwerkt van Studio MOAN. Voor mij was dat:
 - Image bugs fixen
@@ -123,5 +141,18 @@ Dit is het eindontwerp:
 https://github.com/user-attachments/assets/78b6e0e4-0cd9-4e47-8c07-bfca683d4a71
 
 
+---
+
+# Leerdoelen
+Aan het begin van dit project heb ik leerdoelen voor mezelf opgesteld waar ik tijdens dit project aan ga werken:
+
+## Innovatieve manieren in navigatie vinden
+Een navigatiebalk bovenin de header is de standaard conventie, maar ik wil de grens opzoeken tussen deze conventie en originaliteit om tot een uniek ontwerp te komen.
+
+## Meer variëren in mijn ontwerpfase
+Normaal gesproken heb ik snel één idee in mijn hoofd dat ik meteen wil uitwerken, wat me soms beperkt. Ik wil mezelf dwingen om breder te denken en verschillende richtingen te onderzoeken voordat ik een definitieve keuze maak.
+
+## Loslaten in groepsverband
+Ik vind het vaak lastig om taken uit handen te geven, wat zorgt voor veel stress en druk. Ik hoop dat bewuster leren loslaten tijdens het samenwerken me helpt om buiten werktijd meer te ontspannen.
 
 
