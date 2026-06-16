@@ -52,7 +52,7 @@ Deze week ben ik bezig geweest met een klokelement dat laat zien op welke tijden
 
 
 
-<img width="692" height="321" alt="image" src="https://github.com/user-attachments/assets/2c4956c5-c12a-4d56-a586-f590bdda040e" />
+
 
 
 ### Feedback
@@ -63,8 +63,10 @@ De visualisaties vereisen momenteel te veel scrollen. De voorkeur is dat gebruik
 
 ## Week 5 - 15 t/m 16 juni | Afronding & footer
 
-Deze week ben ik bezig geweest met het afronden. Ik heb comments door de code gezet en alles omgezet naar het Engels zodat het leesbaar is voor iedereen. De styling van de clock heb ik ook nog wat bijgewerkt en grotere afbeeldingen doorgevoerd. Als laatste heb ik een footer gebouwd die onderaan de homepagina staat en de navigatie gerepareerd zodat alles goed werkt in de uiteindelijke versie.
+Deze week ben ik bezig geweest met het afronden. Ik heb comments door de code gezet en alles omgezet naar het Engels zodat het leesbaar is voor iedereen. De styling van de clock heb ik ook nog wat bijgewerkt naar meer een huisstyle en grotere afbeeldingen toegevoegd aan de tabel. Als laatste heb ik een footer gebouwd die onderaan de homepagina staat en de navigatie gerepareerd zodat alles goed werkt in de uiteindelijke versie.
 
+
+<img width="692" height="321" alt="image" src="https://github.com/user-attachments/assets/2c4956c5-c12a-4d56-a586-f590bdda040e" />
 
 
 <img width="731" height="282" alt="image" src="https://github.com/user-attachments/assets/b9473b59-e26d-40f1-8de9-d141611b1e31" />
