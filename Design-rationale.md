@@ -1,12 +1,5 @@
 # Design Rationale — Visdeurbel Visualisaties
 
-> Dit document gaat over het *waarom* achter de keuzes die we hebben gemaakt voor de
-> datavisualisaties van de **Visdeurbel** — de camera-met-bel bij de Weerdsluis in Utrecht
-> die de vistrek door de sluis registreert. Wat we precies gebouwd hebben staat al in
-> `DOCUMENTATIE.md` en `documentatie-mitchell.md`; hier leg ik uit waarom we het zo hebben
-> aangepakt.
-
----
 
 ## 1. Vertrekpunt
 
