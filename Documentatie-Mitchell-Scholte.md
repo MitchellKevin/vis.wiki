@@ -635,10 +635,10 @@ python3 json/build_visdata.py json/event-week.json  vis-data-week.json
 # Slot — terugblik
 
 Van een ruw prototype in week 1 naar een afgewerkte, toegankelijke scrollytelling in week 4
-is de rode draad telkens dezelfde gebleken: **laat de data het werk sturen, en houd de code
-opruimbaar.** De Python-pijplijn doet het zware werk vooraf, de hoofdstukken lezen alleen de
+is de rode draad telkens dezelfde gebleken: **laat de data het werk sturen, en ruim code
+langzaam op.** De Python-pijplijn doet het zware werk vooraf, de hoofdstukken lezen alleen de
 getallen en passen zich aan elke periode aan, en alles wat ik start kan ik ook weer stoppen.
-De grootste sprong zat niet in een nieuw hoofdstuk, maar in de **structuur**: door elk
+De grootste sprong zat niet in een nieuw hoofdstuk, maar in het goed begrijpen van de code van iedereen en de **structuur**: door elk
 hoofdstuk zijn eigen grafiek te laten bezitten en oude code te archiveren, werd het project
-voor het eerst echt onderhoudbaar — en bleef er ruimte over voor de leuke details, zoals het
+voor het meer onderhoudbaar en bleef er ruimte over voor de leuke details, zoals het
 visje dat met je meezwemt.
