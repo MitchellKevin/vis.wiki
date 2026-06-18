@@ -76,6 +76,8 @@ Deze week ben ik bezig geweest met het afronden. Ik heb comments door de code ge
 
 
 
+***
+
 
 # Bronnen — De klok ("Het ritme van de bel")
 
