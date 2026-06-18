@@ -83,18 +83,17 @@ Goede keuzes zijn ook keuzes om iets *niet* te doen:
 
 | Keuze | Wat we opgaven | Waarom toch |
 |---|---|---|
-| Scrollytelling i.p.v. dashboard | Vrije verkenning, zelf filteren | Een vast verhaal is voor veel meer mensen te volgen dan een set filters |
+| Scrollytelling i.p.v. dashboard | Vrije verkenning, zelf filteren | Een vast verhaal is voor veel meer mensen te volgen dan een set filters, en ook een stuk overzichtelijker |
 | Vooraf aggregeren in Python | Live, ruwe data in de browser | 288 MB is onbruikbaar; de grafieken hebben alleen de cijfers nodig |
-| Eigen landen-centroïdtabel | Volledige geo-nauwkeurigheid via TopoJSON-join | Een fragiele join op afwijkende ID's gaf bugs; een eigen tabel is simpeler en stabieler |
 | Eén idee per hoofdstuk | Informatiedichtheid | Begrijpelijkheid weegt zwaarder dan zo veel mogelijk in één beeld proppen |
 
 ---
 
-## 8. Samengevat
+## 7. Samengevat
 
 Eigenlijk komt elke keuze neer op één vraag: **snapt iedereen dit, zonder uitleg vooraf?**
-Dat verklaart de scrollytelling-vorm, het tonen-vóór-vertellen, de mobiele en
-bewegingsbewuste toegankelijkheid, en de keuze om zware data buiten de browser te verwerken.
+Dat verklaart de scrollytelling-vorm, het tonen-vóór-vertellen, de bewegingsbewuste toegankelijkheid, 
+en de keuze om zware data buiten de browser te verwerken.
 Het resultaat is geen dashboard maar een verhaal: ruwe logs van een vissendeurbel, omgezet
 in iets dat voelt als een wandeling langs de sluis.
 
