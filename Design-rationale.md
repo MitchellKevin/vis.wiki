@@ -37,58 +37,32 @@ hebben we hier steeds tegenaan gehouden:
 
 ---
 
-## 3. Het verhaal als structuur
-
-De volgorde van de hoofdstukken is geen toeval, maar een bewuste opbouw. Je begint breed en
-herkenbaar (kaart, kalender, klok), gaat dan dieper de patronen in (weekend vs doordeweeks,
-piekdagen, talen, apparaten), en eindigt met de **levende sluis**: een hele week
-samengeperst tot zestig seconden rimpelingen. Het rustigste, mooiste beeld bewaren we voor
-het laatst, als afsluiter.
-
-Elke visualisatie hebben we gekozen omdat de **vorm bij de vraag past**:
-
-- Tijd over de dag → ronde wijzerplaten en ringen (een klok ís nou eenmaal rond).
-- Herkomst → een kaart en een draaiende globe (geografie ís ruimtelijk).
-- Verhoudingen en ongelijkheid → histogrammen en een trechter (wel of niet bellen).
-- Talen, apparaten, schermen → samenscholende bubbels (een "school" of "zwerm").
-
-De vorm is dus nooit zomaar versiering achteraf, maar de eerste uitleg van de data.
-
----
-
-## 4. Interactie en beweging
+## 3. Interactie en beweging
 
 **Scrollen is genoeg.** Dat is de rode draad. Tooltips en de Maand/Week-schakelaar zijn
 extra's voor wie meer wil, maar het verhaal werkt helemaal zonder dat je iets aanklikt. Dat
 volgt direct uit §2: hoe minder iemand moet leren bedienen, hoe meer mensen het verhaal
-halen.
+halen. De eerste blik op de visualisatie zegt al genoeg.
 
-De animaties zijn er om de data te vertellen, niet om indruk te maken. Deeltjes die langs de
-trechter stromen laten de wel/niet-verhouding zien; rimpels op de vijver tonen de echte
-tijdlijn; de globe draait met de wereldklok mee. Beweging die niks toevoegt, hebben we
-weggelaten.
-
-Verder tekenen we elk hoofdstuk pas zodra je ernaartoe scrollt (met een
-`IntersectionObserver`). Dat is handig voor de prestaties — de pagina blijft licht — én voor
-de ervaring: elk hoofdstuk "komt aan" precies op het moment dat je het gaat lezen.
+Verder hebben wij veel animaties toegevoegd. Deze vertellen een verhaal en ondersteunen het 
+gevoel van de gebruikers. Dit zorgt ervoor dat ze verder in de ervaring worden gezogen en niet 
+weg willen klikken.
 
 ---
 
-## 5. Toegankelijkheid
+## 4. Toegankelijkheid
 
 "Voor iedereen" is alleen waar als het ook echt voor iedereen werkt. Daarom:
 
 - **`prefers-reduced-motion`** wordt overal gerespecteerd — wie bewegingsgevoelig is of dat
   in z'n systeem heeft uitgezet, krijgt de visualisaties zonder de animaties.
-- **Mobiel-eerst, één breekpunt (768px).** Daaronder stapelt alles netjes verticaal en
-  schaalt de tekst mee, dus je hoeft nooit horizontaal te scrollen of te knijpen.
-- **Semantische opbouw.** Koppen, `aria-label`s op de visualisatie-secties en een
+- **Semantische opbouw.** Koppen, tables, `aria-label`s op de visualisatie-secties en een
   `aria-live`-tooltip (`role="status"`) zorgen dat ook schermlezers de structuur kunnen
   volgen.
 
 ---
 
-## 6. Data en prestaties
+## 5. Data en prestaties
 
 De zwaarste beslissing zit eigenlijk onder de motorkap: de ruwe maanddata is **288 MB** —
 gewoon onmogelijk om in een browser te laden. Daarom **aggregeren we vooraf met Python** tot
@@ -103,7 +77,7 @@ vaste aantallen, werkt dezelfde code automatisch voor zowel week- als maanddata.
 
 ---
 
-## 7. Afwegingen en bewuste beperkingen
+## 6. Afwegingen en bewuste beperkingen
 
 Goede keuzes zijn ook keuzes om iets *niet* te doen:
 
