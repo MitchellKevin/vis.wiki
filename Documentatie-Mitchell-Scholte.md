@@ -632,7 +632,7 @@ python3 json/build_visdata.py json/event-week.json  vis-data-week.json
 
 ---
 
-# Slot — terugblik
+# Reflectie
 
 Van een ruw prototype in week 1 naar een afgewerkte, toegankelijke scrollytelling in week 4
 is de rode draad telkens dezelfde gebleken: **laat de data het werk sturen, en ruim code
@@ -641,4 +641,4 @@ getallen en passen zich aan elke periode aan, en alles wat ik start kan ik ook w
 De grootste sprong zat niet in een nieuw hoofdstuk, maar in het goed begrijpen van de code van iedereen en de **structuur**: door elk
 hoofdstuk zijn eigen grafiek te laten bezitten en oude code te archiveren, werd het project
 voor het meer onderhoudbaar en bleef er ruimte over voor de leuke details, zoals het
-visje dat met je meezwemt.
+visje dat met je meezwemt. Verder voor de volgende keer meenemen. Het was slim om AI toe te passen om snel iteraties te maken, maar voor de volgende keer is het ook belangrijk om goed bij te houden wat er gebeurd. Dit had ik nu te laat gedaan, waardoor ik later meer tijd moest stoppen om weer terug te schakelen naar wat er gebeurde en hoe het werkte.
